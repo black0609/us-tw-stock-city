@@ -2,12 +2,25 @@ name: Hourly Stock Price Sync
 
 on:
   schedule:
-    # Runs at the top of every hour (UTC) — aligns with top of every hour in Asia/Taipei (UTC+8)
-    - cron: '0 * * * *'
+    # Runs hourly during US & TW trading weekdays:
+    # - Mon-Fri UTC (covers TWSE 01:00-05:30 UTC and US regular/extended sessions)
+    # - Sat 00:00-02:00 UTC (covers US Friday close & after-hours, Taipei Sat 08:00-10:00)
+    - cron: '0 * * * 1-5'
+    - cron: '0 0-2 * * 6'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force writing js/data.js even if prices and FX are unchanged'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
+
+concurrency:
+  group: hourly-stock-sync
+  cancel-in-progress: false
 
 jobs:
   update-prices:
@@ -19,13 +32,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Fetch live US & TW stock prices
-        run: node scripts/update-prices.mjs
+        env:
+          FORCE_WRITE: ${{ inputs.force == true && '--force' || '' }}
+        run: node scripts/update-prices.mjs $FORCE_WRITE
 
       - name: Verify js/data.js syntax
         run: node --check js/data.js
+
+      - name: Run test suite
+        run: npm test
 
       - name: Commit and push updated prices
         run: |
@@ -34,7 +52,8 @@ jobs:
           if ! git diff --quiet js/data.js; then
             git add js/data.js
             git commit -m "chore(data): hourly live US/TW stock price sync"
-            git push
+            git pull --rebase --autostash origin main
+            git push origin main
           else
-            echo "No price changes detected."
+            echo "No price or FX changes detected; skipping commit and deploy."
           fi
