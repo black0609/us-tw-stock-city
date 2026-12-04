@@ -42,7 +42,7 @@ An interactive 3D supply-chain city visualizing **64 US & Taiwan semiconductor/A
 
 ## Development & Testing
 
-Requires **Node.js 20+** (no third-party `npm` dependencies).
+Requires **Node.js 22+** (no third-party `npm` dependencies).
 
 ```bash
 # Run the full test suite
