@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美台股 3D 供需鏈金融城市 | Stock Supply &amp; Demand City</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Crect x='5' y='15' width='5' height='12' rx='1' fill='%2322c55e'/%3E%3Crect x='13' y='9' width='6' height='18' rx='1' fill='%2338bdf8'/%3E%3Crect x='22' y='12' width='5' height='15' rx='1' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container" aria-label="美台股 3D 供需鏈金融城市場景"></div>
+
+  <!-- HUD Overlay Root -->
+  <div id="hud-root">
+    <!-- Top Bar -->
+    <header class="hud-topbar glass-panel">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <span class="logo-bar bar-1"></span>
+          <span class="logo-bar bar-2"></span>
+          <span class="logo-bar bar-3"></span>
+        </div>
+        <div class="brand-text">
+          <h1>美台股 3D 供需鏈金融城市</h1>
+          <span class="brand-sub">Stock Supply &amp; Demand City</span>
+        </div>
+      </div>
+
+      <div class="topbar-stats" id="summary-badges">
+        <div class="stat-pill" title="美股與台股追蹤企業數">
+          <span class="stat-dot dot-neutral"></span>
+          <span class="stat-label">企業</span>
+          <strong id="stat-companies">美股 0 · 台股 0</strong>
+        </div>
+        <div class="stat-pill stat-pill-buy" title="估值便宜且具買進訊號的藍旗個股">
+          <span class="stat-dot dot-blue"></span>
+          <span class="stat-label">藍旗便宜股</span>
+          <strong id="stat-buy-count">0</strong>
+        </div>
+        <div class="stat-pill stat-pill-jam" title="目前處於缺貨塞車狀態的供需路段">
+          <span class="stat-dot dot-red"></span>
+          <span class="stat-label">缺貨塞車路段</span>
+          <strong id="stat-jam-count">0</strong>
+        </div>
+        <div class="stat-pill stat-pill-sync" id="stat-sync-pill" title="即時報價更新時間 (Asia/Taipei) 與美元兌台幣匯率">
+          <span class="stat-dot dot-sync"></span>
+          <span class="stat-label">更新</span>
+          <strong id="stat-updated-at">--</strong>
+          <span class="stat-sep" aria-hidden="true">·</span>
+          <span class="stat-label">USD/TWD</span>
+          <strong id="stat-fx-rate">--</strong>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented-group" id="market-filter-group" role="group" aria-label="市場篩選">
+          <button type="button" class="seg-btn active" data-filter="ALL">全部</button>
+          <button type="button" class="seg-btn" data-filter="US">美股 US</button>
+          <button type="button" class="seg-btn" data-filter="TW">台股 TW</button>
+          <button type="button" class="seg-btn seg-btn-buy" data-filter="BUY">⚑ 藍旗買進</button>
+        </div>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <div class="segmented-group" id="camera-preset-group" role="group" aria-label="鏡頭視角">
+          <button type="button" class="seg-btn active" data-preset="overview">全景</button>
+          <button type="button" class="seg-btn" data-preset="us">美股區</button>
+          <button type="button" class="seg-btn" data-preset="tw">台股區</button>
+          <button type="button" class="seg-btn" data-preset="buy">藍旗精選</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top-Right Control Panel -->
+    <aside class="control-panel glass-panel" id="control-panel">
+      <div class="panel-header">
+        <span class="panel-title">控制台 &amp; 情境模擬</span>
+        <button type="button" class="icon-btn" id="btn-toggle-panel" title="收合/展開控制台" aria-expanded="true">▾</button>
+      </div>
+
+      <div class="panel-body" id="control-panel-body">
+        <!-- Layer Toggles -->
+        <div class="panel-section">
+          <div class="section-label">圖層顯示</div>
+          <div class="toggle-grid">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-supply" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text"><span class="swatch swatch-supply"></span>供應鏈道路 (Supply)</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-demand" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text"><span class="swatch swatch-demand"></span>需求鏈道路 (Demand)</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-building-labels" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text">建築標籤</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-speed-labels" checked />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text">時速標籤</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Macro Scenario Selector -->
+        <div class="panel-section">
+          <div class="section-label">總經情境模擬</div>
+          <div class="scenario-pills" id="scenario-pills" role="radiogroup" aria-label="總經情境">
+            <!-- Populated dynamically by ui.js -->
+          </div>
+          <p class="scenario-desc" id="scenario-desc"></p>
+        </div>
+
+        <!-- Collapsible Quick Directory / Blue-Flag Buy List -->
+        <div class="panel-section directory-section">
+          <button type="button" class="directory-toggle" id="btn-toggle-directory" aria-expanded="false">
+            <span>⚑ 藍旗精選 &amp; 企業快選</span>
+            <span class="chevron" id="directory-chevron">▸</span>
+          </button>
+          <div class="directory-body collapsed" id="directory-body">
+            <div class="directory-tabs">
+              <button type="button" class="dir-tab active" data-dir-tab="buy">藍旗買進</button>
+              <button type="button" class="dir-tab" data-dir-tab="all">全部企業</button>
+            </div>
+            <input type="search" id="directory-search" class="dir-search" placeholder="搜尋代號或公司名稱..." autocomplete="off" />
+            <div class="directory-list" id="directory-list">
+              <!-- Populated dynamically by ui.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left Legend Card -->
+    <section class="legend-card glass-panel" id="legend-card" aria-label="圖例說明">
+      <div class="legend-header">
+        <span class="panel-title">視覺編碼圖例</span>
+        <button type="button" class="icon-btn" id="btn-toggle-legend" title="收合/展開圖例" aria-expanded="true">▾</button>
+      </div>
+      <div class="legend-body" id="legend-body">
+        <div class="legend-group">
+          <div class="legend-row">
+            <span class="legend-icon">▮</span>
+            <span><strong>建築高度</strong> = 股價 (Price)</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-icon">▬</span>
+            <span><strong>建築寬度</strong> = 本益比 (P/E)</span>
+          </div>
+        </div>
+        <div class="legend-divider"></div>
+        <div class="legend-group legend-grid-2">
+          <div class="legend-row"><span class="dot dot-expensive"></span>紅 = 昂貴</div>
+          <div class="legend-row"><span class="dot dot-fair"></span>黃 = 適中</div>
+          <div class="legend-row"><span class="dot dot-cheap"></span>綠 = 便宜</div>
+          <div class="legend-row"><span class="dot dot-flag"></span>藍旗 = 便宜適合買進</div>
+        </div>
+        <div class="legend-divider"></div>
+        <div class="legend-group">
+          <div class="legend-row"><span class="line-swatch line-supply"></span>青色道路 = 供應鏈 (Supply)</div>
+          <div class="legend-row"><span class="line-swatch line-demand"></span>紫色道路 = 需求鏈 (Demand)</div>
+          <div class="legend-row"><span class="dot dot-fast"></span>高速車流 = 高需求</div>
+          <div class="legend-row"><span class="dot dot-jam"></span>塞車紅燈 = 缺貨瓶頸</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right-Side Inspector Drawer -->
+    <aside class="inspector-drawer glass-panel" id="inspector-drawer" aria-hidden="true">
+      <div class="inspector-header">
+        <span class="inspector-kicker" id="inspector-kicker">詳細資訊</span>
+        <button type="button" class="icon-btn close-btn" id="btn-close-inspector" title="關閉 (Esc)">✕</button>
+      </div>
+      <div class="inspector-content" id="inspector-content">
+        <!-- Populated dynamically by ui.js -->
+      </div>
+    </aside>
+
+    <!-- Floating Hover Tooltip -->
+    <div class="hover-tooltip glass-panel" id="hover-tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <!-- Bottom-Right Subtle Hint -->
+    <div class="nav-hint" aria-hidden="true">
+      左鍵拖曳旋轉 · 右鍵平移 · 滾輪縮放 · 點擊建築或道路檢視詳情
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

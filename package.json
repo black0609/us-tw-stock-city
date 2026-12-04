@@ -1,0 +1,13 @@
+{
+  "name": "stock-supply-demand-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "US & Taiwan Stock Supply & Demand 3D City with live quote updates and hourly Netlify sync",
+  "scripts": {
+    "update:prices": "node scripts/update-prices.mjs",
+    "hourly:sync": "node scripts/update-prices.mjs --deploy",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,40 @@
+name: Hourly Stock Price Sync
+
+on:
+  schedule:
+    # Runs at the top of every hour (UTC) — aligns with top of every hour in Asia/Taipei (UTC+8)
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch live US & TW stock prices
+        run: node scripts/update-prices.mjs
+
+      - name: Verify js/data.js syntax
+        run: node --check js/data.js
+
+      - name: Commit and push updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet js/data.js; then
+            git add js/data.js
+            git commit -m "chore(data): hourly live US/TW stock price sync"
+            git push
+          else
+            echo "No price changes detected."
+          fi
