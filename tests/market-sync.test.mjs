@@ -108,13 +108,15 @@ function makeGoogleFinanceHtml(symbol, price, decoyTopBarPrice = 1091.91) {
 // ---------------------------------------------------------------------------
 // 1. Live js/data.js Schema & Integrity Tests
 // ---------------------------------------------------------------------------
-test('js/data.js exports valid syntax, 64 companies (38 US / 26 TW), MARKET_META, and >=95 LINKS', async () => {
+test('js/data.js exports valid syntax, 65 companies (38 US / 27 TW), MARKET_META, and >=95 LINKS', async () => {
   const { stderr } = await execFileAsync(process.execPath, ['--check', DATA_JS_PATH]);
   assert.equal(stderr, '');
 
-  assert.equal(COMPANIES.length, 64);
+  assert.equal(COMPANIES.length, 65);
   assert.equal(COMPANIES.filter((c) => c.market === 'US').length, 38);
-  assert.equal(COMPANIES.filter((c) => c.market === 'TW').length, 26);
+  assert.equal(COMPANIES.filter((c) => c.market === 'TW').length, 27);
+  assert.ok(COMPANIES.some((c) => c.id === '2308' && c.ticker === '2308.TW'), 'Expected Delta Electronics (2308.TW)');
+  assert.ok(COMPANIES.some((c) => c.id === '8046' && c.ticker === '8046.TW'), 'Expected Nan Ya PCB (8046.TW)');
   assert.ok(LINKS.length >= 95, `Expected >=95 links, got ${LINKS.length}`);
   assert.ok(SCENARIOS.normal && SCENARIOS.ai_boom && SCENARIOS.slowdown);
   assert.ok(VALUATION_COLORS.expensive && VALUATION_COLORS.fair && VALUATION_COLORS.cheap);
@@ -388,7 +390,7 @@ test('TW stocks prioritize official TWSE/TPEx MIS pricing over Yahoo/Google with
 // ---------------------------------------------------------------------------
 // 3. Mocked Full Success + Safe Atomic js/data.js Update Tests
 // ---------------------------------------------------------------------------
-test('updateDataFile updates all 64 prices & MARKET_META atomically while preserving pe, fairPE, valuation, buySignal, twExchange, and >=95 LINKS', async () => {
+test('updateDataFile updates all 65 prices & MARKET_META atomically while preserving pe, fairPE, valuation, buySignal, twExchange, and >=95 LINKS', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stock-city-data-'));
   const tmpDataPath = path.join(tmpDir, 'data.js');
   await fs.copyFile(DATA_JS_PATH, tmpDataPath);
@@ -448,13 +450,13 @@ test('updateDataFile updates all 64 prices & MARKET_META atomically while preser
     assert.equal(result.marketMeta.updatedAt, '2026-12-03T01:00:00.000Z');
     assert.equal(result.marketMeta.usdTwdRate, mockFxRate);
     assert.equal(result.marketMeta.fxSource, 'yahoo');
-    assert.equal(result.marketMeta.summary.total, 64);
-    assert.equal(result.marketMeta.summary.updated, 64);
-    assert.equal(result.marketMeta.summary.primary, 64);
+    assert.equal(result.marketMeta.summary.total, 65);
+    assert.equal(result.marketMeta.summary.updated, 65);
+    assert.equal(result.marketMeta.summary.primary, 65);
     assert.equal(result.marketMeta.summary.retained, 0);
 
     const updatedMod = await import(`${pathToFileURL(tmpDataPath).href}?t=${Date.now()}`);
-    assert.equal(updatedMod.COMPANIES.length, 64);
+    assert.equal(updatedMod.COMPANIES.length, 65);
     assert.equal(typeof updatedMod.computeValuationPrices, 'function');
     assert.ok(updatedMod.LINKS.length >= 95);
     assert.deepEqual(updatedMod.LINKS, LINKS);
@@ -581,11 +583,11 @@ test('fetchAllMarketQuotes falls back across TWSE MIS / Yahoo / Google / ER-API 
   assert.equal(marketMeta.updatedAt, '2026-12-03T02:00:00.000Z');
   assert.equal(marketMeta.usdTwdRate, 33.15);
   assert.equal(marketMeta.fxSource, 'er-api');
-  assert.equal(marketMeta.summary.total, 64);
+  assert.equal(marketMeta.summary.total, 65);
   assert.equal(marketMeta.summary.retained, 2);
-  assert.equal(marketMeta.summary.updated, 62);
+  assert.equal(marketMeta.summary.updated, 63);
   assert.equal(marketMeta.summary.fallback, 2);
-  assert.equal(marketMeta.summary.primary, 60);
+  assert.equal(marketMeta.summary.primary, 61);
 
   // Google fallback check (US)
   assert.equal(quotesById.NVDA.price, 162.35);
@@ -635,7 +637,7 @@ test('/api/market Edge Function handles unfiltered, market, buyOnly, scenario, s
   const jsonAll = await resAll.json();
   assert.equal(jsonAll.updatedAt, MARKET_META.updatedAt);
   assert.equal(jsonAll.usdTwdRate, MARKET_META.usdTwdRate);
-  assert.equal(jsonAll.companies.length, 64);
+  assert.equal(jsonAll.companies.length, 65);
   assert.ok(jsonAll.links.length >= 95);
 
   // ?market=US & ?market=TW
@@ -646,7 +648,7 @@ test('/api/market Edge Function handles unfiltered, market, buyOnly, scenario, s
 
   const resTw = await marketApiHandler(new Request('https://us-tw-stock-city.netlify.app/api/market?market=TW'), ctx);
   const jsonTw = await resTw.json();
-  assert.equal(jsonTw.companies.length, 26);
+  assert.equal(jsonTw.companies.length, 27);
   assert.ok(jsonTw.companies.every((c) => c.market === 'TW'));
 
   // ?buyOnly=true&scenario=ai_boom
@@ -756,7 +758,7 @@ test('computeValuationPrices and /api/market expose actionable targetPrice/cheap
   const listRes = await marketApiHandler(new Request('https://us-tw-stock-city.netlify.app/api/market'), ctx);
   assert.equal(listRes.status, 200);
   const listJson = await listRes.json();
-  assert.equal(listJson.companies.length, 64);
+  assert.equal(listJson.companies.length, 65);
   for (const c of listJson.companies) {
     for (const field of VALUATION_FIELDS) {
       assert.ok(Object.prototype.hasOwnProperty.call(c, field), `/api/market list ${c.ticker} missing ${field}`);
@@ -1005,7 +1007,7 @@ async function launchChromeAndRun(url, fn, chromePath = null) {
     let ready = false;
     while (Date.now() < deadline) {
       ready = await cdp.evaluate(
-        'Boolean((window.__STOCK_CITY__ && window.__STOCK_CITY__.COMPANIES?.length === 64) || (window.__HUD_SYNC_TEST__ && window.__HUD_SYNC_TEST__.COMPANIES?.length === 64))'
+        'Boolean((window.__STOCK_CITY__ && window.__STOCK_CITY__.COMPANIES?.length === 65) || (window.__HUD_SYNC_TEST__ && window.__HUD_SYNC_TEST__.COMPANIES?.length === 65))'
       );
       if (ready) break;
       await new Promise((r) => setTimeout(r, 150));

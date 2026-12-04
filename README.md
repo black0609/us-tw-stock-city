@@ -1,6 +1,6 @@
 # US & Taiwan Stock Supply & Demand 3D City
 
-An interactive 3D supply-chain city visualizing **64 US & Taiwan semiconductor/AI/tech companies** (38 US, 26 TW) and **100 supply-and-demand links**, with live stock quotes, USD/TWD FX conversion, valuation targets (`targetPrice` / `cheapBuyPrice`), scenario stress-testing, and a JSON Edge API.
+An interactive 3D supply-chain city visualizing **65 US & Taiwan semiconductor/AI/tech companies** (38 US, 27 TW) and **104 supply-and-demand links**, with live stock quotes, USD/TWD FX conversion, valuation targets (`targetPrice` / `cheapBuyPrice`), scenario stress-testing, and a JSON Edge API.
 
 - **Live Site**: https://us-tw-stock-city.netlify.app
 - **Live Market API**: https://us-tw-stock-city.netlify.app/api/market
@@ -23,7 +23,7 @@ An interactive 3D supply-chain city visualizing **64 US & Taiwan semiconductor/A
 ├── index.html                           # 3D Stock City entry page
 ├── css/style.css                        # HUD & inspector styles
 ├── js/
-│   ├── data.js                          # 64 companies, 100 links, MARKET_META & valuation helpers
+│   ├── data.js                          # 65 companies, 104 links, MARKET_META & valuation helpers
 │   ├── main.js                          # Three.js scene & /api/market live sync
 │   ├── buildings.js                     # 3D company buildings & valuation flags
 │   ├── roads.js                         # Supply/demand traffic routes

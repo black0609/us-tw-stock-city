@@ -8,7 +8,7 @@ This project runs fully in the cloud using **GitHub Actions** for scheduled quot
 GitHub Actions (hourly-stock-sync.yml)
   └─ Mon-Fri UTC hourly (+ Sat 00:00-02:00 UTC for US Fri close/after-hours)
   └─ Runs: node scripts/update-prices.mjs
-  └─ Fetches live USD/TWD FX + 64 US/TW stock quotes
+  └─ Fetches live USD/TWD FX + 65 US/TW stock quotes
        (TWSE/TPEx MIS -> Yahoo Finance v8 -> Google Finance ds:2 -> last-known fallback)
   └─ Skips writing js/data.js if all prices & FX are unchanged
   └─ Validates syntax (node --check js/data.js) & runs npm test
