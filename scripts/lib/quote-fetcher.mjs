@@ -1062,11 +1062,42 @@ export async function writeValidatedDataJs(dataJsPath, nextSource, baselineModul
 }
 
 /**
+ * Check whether fetched quotes or USD/TWD FX rate differ from the baseline dataset.
+ * Prevents timestamp-only churn in `js/data.js` when markets are closed or quotes are unchanged.
+ */
+export function hasMarketDataChanged(baselineCompanies, priorMarketMeta, nextResult) {
+  if (!priorMarketMeta || !isPositiveNumber(Number(priorMarketMeta.usdTwdRate))) {
+    return true;
+  }
+
+  const nextFx = Number(nextResult?.marketMeta?.usdTwdRate);
+  const prevFx = Number(priorMarketMeta.usdTwdRate);
+  if (!isPositiveNumber(nextFx) || Math.abs(nextFx - prevFx) > 1e-6) {
+    return true;
+  }
+
+  const quotesById = nextResult?.quotesById || {};
+  for (const company of baselineCompanies || []) {
+    const nextQuote = quotesById[company.id];
+    if (!nextQuote) continue;
+    if (
+      Math.abs(Number(nextQuote.price) - Number(company.price)) > 1e-6 ||
+      Math.abs(Number(nextQuote.priceUSD) - Number(company.priceUSD)) > 1e-6
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
  * End-to-end updater function usable both by CLI (`scripts/update-prices.mjs`) and tests.
  */
 export async function updateDataFile({
   dataJsPath,
   dryRun = false,
+  forceWrite = false,
   fetchImpl = globalThis.fetch,
   nowFn = () => new Date(),
   sleepFn = defaultSleep,
@@ -1093,15 +1124,23 @@ export async function updateDataFile({
     logger,
   });
 
-  const nextSource = buildUpdatedDataJsSource(originalSource, result);
+  const changed = hasMarketDataChanged(
+    baselineModule.COMPANIES,
+    baselineModule.MARKET_META || null,
+    result
+  );
+  const shouldWrite = !dryRun && (forceWrite || changed);
 
-  if (!dryRun) {
+  if (shouldWrite) {
+    const nextSource = buildUpdatedDataJsSource(originalSource, result);
     await writeValidatedDataJs(absPath, nextSource, baselineModule);
   }
 
   return {
     ...result,
     dryRun,
+    changed,
+    written: shouldWrite,
     dataJsPath: absPath,
   };
 }

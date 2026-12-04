@@ -23,6 +23,7 @@ import {
   fetchTwseMisBatch,
   fetchUsdTwdRate,
   getTwseMisChannels,
+  hasMarketDataChanged,
   parseGoogleFinanceHtml,
   parseTwseMisPrice,
   toTwseMisChannel,
@@ -40,7 +41,27 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_JS_PATH = path.join(ROOT_DIR, 'js', 'data.js');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+].filter(Boolean);
+
+async function findChromePath() {
+  for (const candidate of CHROME_CANDIDATES) {
+    try {
+      await fs.access(candidate);
+      return candidate;
+    } catch {
+      // try next candidate
+    }
+  }
+  return null;
+}
 
 function makeJsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -914,10 +935,14 @@ class CdpClient {
   }
 }
 
-async function launchChromeAndRun(url, fn) {
+async function launchChromeAndRun(url, fn, chromePath = null) {
+  const resolvedChromePath = chromePath || (await findChromePath());
+  if (!resolvedChromePath) {
+    throw new Error('Chrome binary not found');
+  }
   const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stock-city-chrome-'));
   const chrome = spawn(
-    CHROME_PATH,
+    resolvedChromePath,
     [
       '--headless=new',
       '--no-sandbox',
@@ -996,15 +1021,9 @@ async function launchChromeAndRun(url, fn) {
 }
 
 test('Headless Chrome loads 3D Stock City synced with /api/market with zero console/page errors', async (t) => {
-  let hasChrome = false;
-  try {
-    await fs.access(CHROME_PATH);
-    hasChrome = true;
-  } catch {
-    hasChrome = false;
-  }
-  if (!hasChrome) {
-    t.skip(`Chrome not found at ${CHROME_PATH}`);
+  const chromePath = await findChromePath();
+  if (!chromePath) {
+    t.skip('Chrome/Chromium binary not found on this machine');
     return;
   }
 
@@ -1103,15 +1122,9 @@ test('Headless Chrome loads 3D Stock City synced with /api/market with zero cons
 });
 
 test('Headless Chrome renders index.html + js/ui.js synced with /api/market offline with zero console/page errors', async (t) => {
-  let hasChrome = false;
-  try {
-    await fs.access(CHROME_PATH);
-    hasChrome = true;
-  } catch {
-    hasChrome = false;
-  }
-  if (!hasChrome) {
-    t.skip(`Chrome not found at ${CHROME_PATH}`);
+  const chromePath = await findChromePath();
+  if (!chromePath) {
+    t.skip('Chrome/Chromium binary not found on this machine');
     return;
   }
 
@@ -1285,48 +1298,74 @@ test('update-prices.mjs CLI supports --help, --require-deploy, and Windows cmd.e
   assert.equal(reqDeployJson.deploy.status, 'skipped_dry_run');
 });
 
-test('hourly-sync.ps1 handles node stderr warnings under $ErrorActionPreference=Stop and passes -DryRun -NoDeploy', async (t) => {
-  if (process.platform !== 'win32') {
-    t.skip('PowerShell runner test is Windows-only');
-    return;
-  }
+test('updateDataFile skips writing js/data.js when prices and FX are unchanged unless forceWrite is enabled', async () => {
+  assert.equal(parseUpdateArgs(['node', 'scripts/update-prices.mjs', '--force']).force, true);
+  assert.equal(parseUpdateArgs(['node', 'scripts/update-prices.mjs']).force, false);
 
-  // Verify PowerShell stderr ErrorRecord conversion does not crash under $ErrorActionPreference='Stop'
-  const psProbe = await execFileAsync('powershell.exe', [
-    '-NoProfile',
-    '-ExecutionPolicy',
-    'Bypass',
-    '-Command',
-    `$ErrorActionPreference = 'Stop';
-     $Prev = $ErrorActionPreference;
-     $ErrorActionPreference = 'Continue';
-     try { $out = & node -e "console.log('stdout-ok'); console.warn('stderr-warn')" 2>&1; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $Prev }
-     $lines = @($out) | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.ToString() } else { "$_" } };
-     Write-Output ($lines -join '|');
-     exit $code`,
-  ]);
-  assert.match(psProbe.stdout, /stdout-ok\|stderr-warn/);
-
-  // Run actual scripts/hourly-sync.ps1 -DryRun -NoDeploy end-to-end
-  const tmpLogDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stock-city-pslog-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stock-city-nochange-'));
+  const tmpDataPath = path.join(tmpDir, 'data.js');
   try {
-    const dryRes = await execFileAsync(
-      'powershell.exe',
-      [
-        '-NoProfile',
-        '-ExecutionPolicy',
-        'Bypass',
-        '-File',
-        path.join(ROOT_DIR, 'scripts', 'hourly-sync.ps1'),
-        '-DryRun',
-        '-NoDeploy',
-        '-LogDir',
-        tmpLogDir,
-      ],
-      { cwd: ROOT_DIR }
+    const baselineText = await fs.readFile(DATA_JS_PATH, 'utf8');
+    await fs.writeFile(tmpDataPath, baselineText, 'utf8');
+
+    const baselineFx = Number(MARKET_META.usdTwdRate);
+    const byYahooSymbol = new Map(COMPANIES.map((c) => [toYahooSymbol(c), c]));
+
+    const unchangedFetch = async (url) => {
+      const u = String(url);
+      if (u.includes('mis.twse.com.tw')) {
+        return makeJsonResponse({ msgArray: [] });
+      }
+      if (u.includes('TWD%3DX') || u.includes('TWD=X')) {
+        return makeJsonResponse({
+          chart: { result: [{ meta: { regularMarketPrice: baselineFx } }] },
+        });
+      }
+      const match = u.match(/\/v8\/finance\/chart\/([^?]+)/);
+      if (match) {
+        const sym = decodeURIComponent(match[1]);
+        const co = byYahooSymbol.get(sym);
+        if (co) {
+          return makeJsonResponse({
+            chart: { result: [{ meta: { regularMarketPrice: Number(co.price) } }] },
+          });
+        }
+      }
+      return new Response('not found', { status: 404 });
+    };
+
+    // 1. Unchanged quotes & FX should skip writing js/data.js
+    const skippedRes = await updateDataFile({
+      dataJsPath: tmpDataPath,
+      fetchImpl: unchangedFetch,
+      nowFn: () => new Date('2026-12-05T00:00:00.000Z'),
+      sleepFn: async () => {},
+      logger: { warn: () => {}, log: () => {} },
+    });
+    assert.equal(skippedRes.changed, false);
+    assert.equal(skippedRes.written, false);
+    assert.equal(
+      hasMarketDataChanged(COMPANIES, MARKET_META, skippedRes),
+      false,
+      'hasMarketDataChanged should return false when prices & FX match baseline'
     );
-    assert.match(dryRes.stdout, /\[update-prices\] \(DRY RUN\)/);
+    const afterSkippedText = await fs.readFile(tmpDataPath, 'utf8');
+    assert.equal(afterSkippedText, baselineText, 'js/data.js must remain byte-identical when unchanged');
+
+    // 2. forceWrite: true should write even when unchanged
+    const forcedRes = await updateDataFile({
+      dataJsPath: tmpDataPath,
+      forceWrite: true,
+      fetchImpl: unchangedFetch,
+      nowFn: () => new Date('2026-12-05T01:00:00.000Z'),
+      sleepFn: async () => {},
+      logger: { warn: () => {}, log: () => {} },
+    });
+    assert.equal(forcedRes.changed, false);
+    assert.equal(forcedRes.written, true);
+    const afterForcedText = await fs.readFile(tmpDataPath, 'utf8');
+    assert.match(afterForcedText, /2026-12-05T01:00:00\.000Z/);
   } finally {
-    await fs.rm(tmpLogDir, { recursive: true, force: true });
+    await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });

@@ -25,6 +25,7 @@ Usage:
 
 Options:
   --dry-run         Fetch quotes and validate output without writing js/data.js
+  --force           Write js/data.js even when stock prices and FX rate are unchanged
   --json            Emit machine-readable JSON output
   --deploy          Attempt Netlify production deploy (skips gracefully if CLI/token unavailable)
   --require-deploy  Implies --deploy; exit non-zero if deploy is skipped or fails
@@ -36,6 +37,7 @@ export function parseArgs(argv = process.argv) {
   return {
     help: flags.has('--help') || flags.has('-h'),
     dryRun: flags.has('--dry-run'),
+    force: flags.has('--force'),
     json: flags.has('--json'),
     deploy: flags.has('--deploy') || requireDeploy,
     requireDeploy,
@@ -154,6 +156,7 @@ export async function main(argv = process.argv) {
   const result = await updateDataFile({
     dataJsPath: DATA_JS_PATH,
     dryRun: args.dryRun,
+    forceWrite: args.force,
     logger: args.json ? { warn: () => {}, log: () => {} } : console,
   });
 
@@ -182,6 +185,8 @@ export async function main(argv = process.argv) {
         {
           ok: !deployFailed,
           dryRun: args.dryRun,
+          changed: result.changed,
+          written: result.written,
           dataJsPath: result.dataJsPath,
           marketMeta,
           deploy: deployResult,
@@ -207,6 +212,10 @@ export async function main(argv = process.argv) {
         `USD/TWD=${marketMeta.usdTwdRate} (${marketMeta.fxSource}) | ` +
         `Time=${marketMeta.updatedAtTaipei}`
     );
+
+    if (!args.dryRun && !result.written) {
+      console.log('[update-prices] No price or USD/TWD FX changes detected; skipped writing js/data.js.');
+    }
 
     const retainedEntries = Object.entries(marketMeta.tickers).filter(
       ([, info]) => info.status === 'retained_last_known'

@@ -1,49 +1,71 @@
-# Hourly Stock Sync Automation (`0 * * * *` `Asia/Taipei`)
+# Cloud Automation & CI (`GitHub Actions` + `Netlify`)
 
-This project supports hourly stock quote + USD/TWD FX updates on the hour (`0 * * * *`, `Asia/Taipei` / UTC+8) across both the local `js/data.js` dataset and the live Netlify site `us-tw-stock-city` (`e8e11131-123a-4c67-baf5-8417091a1fd5`).
+This project runs fully in the cloud using **GitHub Actions** for scheduled quote synchronization and continuous integration, paired with **Netlify Git-based Auto-Deploy** for hosting both the 3D frontend and the `/api/market` Edge Function.
 
-## `/automation` Configuration
+## Architecture Overview
 
-Machine-readable specification: [`automation/hourly-stock-sync.json`](./automation/hourly-stock-sync.json)
+```text
+GitHub Actions (hourly-stock-sync.yml)
+  └─ Mon-Fri UTC hourly (+ Sat 00:00-02:00 UTC for US Fri close/after-hours)
+  └─ Runs: node scripts/update-prices.mjs
+  └─ Fetches live USD/TWD FX + 64 US/TW stock quotes
+       (TWSE/TPEx MIS -> Yahoo Finance v8 -> Google Finance ds:2 -> last-known fallback)
+  └─ Skips writing js/data.js if all prices & FX are unchanged
+  └─ Validates syntax (node --check js/data.js) & runs npm test
+  └─ Commits & pushes js/data.js to main (with concurrency guard + git pull --rebase)
+        │
+        ▼
+Netlify Auto-Deploy (linked to GitHub `main`)
+  └─ Automatically publishes static assets + Edge Function (`/api/market`)
+  └─ Automatically invalidates Netlify CDN cache
+```
 
-- **Cron Schedule**: `0 * * * *`
-- **Timezone**: `Asia/Taipei` (UTC+8)
-- **Working Directory**: `c:\Users\Fox\Stock model`
-- **Target Netlify Site**: `us-tw-stock-city` (`e8e11131-123a-4c67-baf5-8417091a1fd5`)
+## Workflows
 
-### Recommended `/automation` Prompt
+### 1. Hourly Stock Price Sync (`.github/workflows/hourly-stock-sync.yml`)
 
-> Run every hour on the hour (`0 * * * *`, timezone `Asia/Taipei`) in `c:\Users\Fox\Stock model`:
-> 1. Execute `node scripts/update-prices.mjs` to fetch live USD/TWD FX and all 40 US/TW stock prices (Yahoo Finance v8 primary -> Google Finance `ds:2` fallback -> TWSE/TPEx MIS & open.er-api fallback -> last-known retention) and atomically update `js/data.js`.
-> 2. Validate `node --check js/data.js`.
-> 3. Deploy `c:\Users\Fox\Stock model` to Netlify site `e8e11131-123a-4c67-baf5-8417091a1fd5` (`us-tw-stock-city`) via Netlify MCP `netlify-deploy-services-updater` (`deploy-site`) or `node scripts/update-prices.mjs --deploy` (when `netlify-cli` + `NETLIFY_AUTH_TOKEN` are configured).
-> 4. Verify `https://us-tw-stock-city.netlify.app/api/market` returns HTTP 200 JSON with the updated `updatedAt` and stock prices.
+- **Schedule**:
+  - `0 * * * 1-5` (hourly Monday–Friday UTC)
+  - `0 0-2 * * 6` (Saturday 00:00–02:00 UTC, covering US Friday close & after-hours / Taipei Saturday 08:00–10:00)
+- **Manual Trigger**: `workflow_dispatch` in the GitHub Actions tab, with an optional `force` boolean input (`--force`) to rewrite `js/data.js` even when quotes and FX are unchanged.
+- **No-Change Skip**: `updateDataFile` compares freshly fetched prices and `usdTwdRate` against the baseline `js/data.js`. If nothing changed, `js/data.js` is left untouched so no empty commit or unnecessary Netlify build is triggered.
+- **Safety**: Uses `concurrency: { group: hourly-stock-sync, cancel-in-progress: false }`, runs `npm test` before committing, and rebases onto `origin/main` before pushing.
 
-## Deployment Modes
+### 2. Continuous Integration (`.github/workflows/ci.yml`)
 
-1. **Agent `/automation` + Netlify MCP (Zero local CLI auth required)**:
-   - Run `node scripts/update-prices.mjs`
-   - Call MCP tool `netlify-deploy-services-updater` with `operation: "deploy-site"` and `siteId: "e8e11131-123a-4c67-baf5-8417091a1fd5"`.
-   - Every production deploy atomically refreshes both `js/data.js` and the bundled Edge Function `/api/market`, and automatically invalidates Netlify's CDN cache.
+- **Triggers**: Every `push` and `pull_request` targeting `main`.
+- **Checks**:
+  - `node --check` on all JavaScript/ESM modules (`js/*.js`, `scripts/*.mjs`, `scripts/lib/*.mjs`, `netlify/edge-functions/*.js`)
+  - Full `npm test` suite (`node --test tests/*.test.mjs`)
 
-2. **CLI / Windows Task Scheduler (`NETLIFY_AUTH_TOKEN`)**:
-   - Install `netlify-cli` (`npm.cmd install -D netlify-cli` or global) and set `NETLIFY_AUTH_TOKEN`.
-   - Note: On Windows PowerShell, ExecutionPolicy blocks bare `npm`/`npx`; always use `npm.cmd`, `npx.cmd`, `node`, or `powershell -ExecutionPolicy Bypass`.
-   - Register the hourly Windows Scheduled Task (`0 * * * *` in `Taipei Standard Time`):
-     ```powershell
-     powershell -ExecutionPolicy Bypass -File ".\scripts\register-hourly-task.ps1"
-     ```
-   - Or run a single hourly sync manually:
-     ```powershell
-     powershell -ExecutionPolicy Bypass -File ".\scripts\hourly-sync.ps1"
-     ```
+## Connecting Netlify to GitHub (One-Time Setup)
 
-## Verification Steps
+To enable zero-secret automatic deploys whenever `main` is updated:
 
-```powershell
+1. Open the Netlify Dashboard for site **`us-tw-stock-city`** (`https://us-tw-stock-city.netlify.app`).
+2. Go to **Site configuration → Build & deploy → Continuous deployment → Repository**.
+3. Click **Link repository** (or **Manage repository → Link to a different repository**) and select **`black0609/us-tw-stock-city`**.
+4. Confirm build settings (also defined in `netlify.toml`):
+   - **Branch to deploy**: `main`
+   - **Build command**: *(leave empty)*
+   - **Publish directory**: `.`
+5. Save. Every push to `main` (manual PR merge or hourly GitHub Actions sync) will automatically deploy the site and `/api/market` Edge Function.
+
+## Local & Manual Commands
+
+```bash
+# Dry-run quote fetch without modifying js/data.js
 node scripts/update-prices.mjs --dry-run --json
-node scripts/update-prices.mjs
-node --check js/data.js
-node --test tests/market-sync.test.mjs
-curl.exe -i "https://us-tw-stock-city.netlify.app/api/market"
+
+# Update js/data.js only when prices or USD/TWD FX changed
+npm run update:prices
+
+# Force update js/data.js timestamp even if unchanged
+node scripts/update-prices.mjs --force
+
+# Run test suite
+npm test
+
+# Verify live Netlify Edge Function endpoint
+curl -i "https://us-tw-stock-city.netlify.app/api/market"
 ```
