@@ -11,10 +11,10 @@ export const VALUATION_COLORS = {
 };
 
 export const MARKET_META = {
-  "updatedAt": "2026-12-08T19:27:17.836Z",
-  "updatedAtTaipei": "2026-12-09 03:27:17 (Asia/Taipei)",
+  "updatedAt": "2026-12-09T04:35:18.370Z",
+  "updatedAtTaipei": "2026-12-09 12:35:18 (Asia/Taipei)",
   "timezone": "Asia/Taipei",
-  "usdTwdRate": 32.95,
+  "usdTwdRate": 33.012,
   "fxSource": "yahoo",
   "summary": {
     "total": 65,
@@ -27,457 +27,457 @@ export const MARKET_META = {
     "NVDA": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 131.54,
-      "priceUSD": 131.54
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 129.86,
+      "priceUSD": 129.86
     },
     "AAPL": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 352.39,
-      "priceUSD": 352.39
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 354.05,
+      "priceUSD": 354.05
     },
     "MSFT": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 475.75,
-      "priceUSD": 475.75
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 476.88,
+      "priceUSD": 476.88
     },
     "AMD": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 420.65,
-      "priceUSD": 420.65
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 418.96,
+      "priceUSD": 418.96
     },
     "AVGO": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 309.68,
-      "priceUSD": 309.68
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 312.04,
+      "priceUSD": 312.04
     },
     "MU": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 669.73,
-      "priceUSD": 669.73
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 665.15,
+      "priceUSD": 665.15
     },
     "QCOM": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 156.34,
-      "priceUSD": 156.34
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 156.7,
+      "priceUSD": 156.7
     },
     "AMAT": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 315.73,
-      "priceUSD": 315.73
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 316.38,
+      "priceUSD": 316.38
     },
     "TSLA": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 361.29,
-      "priceUSD": 361.29
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 364.7,
+      "priceUSD": 364.7
     },
     "META": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 661.57,
-      "priceUSD": 661.57
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 660.62,
+      "priceUSD": 660.62
     },
     "AMZN": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 259.68,
-      "priceUSD": 259.68
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 259.43,
+      "priceUSD": 259.43
     },
     "GOOGL": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 286.56,
-      "priceUSD": 286.56
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 284.55,
+      "priceUSD": 284.55
     },
     "ASML": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 1336.63,
-      "priceUSD": 1336.63
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 1329.57,
+      "priceUSD": 1329.57
     },
     "LRCX": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 188.77,
-      "priceUSD": 188.77
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 188.97,
+      "priceUSD": 188.97
     },
     "KLAC": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 139.18,
-      "priceUSD": 139.18
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 139.71,
+      "priceUSD": 139.71
     },
     "INTC": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 55.16,
-      "priceUSD": 55.16
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 55.35,
+      "priceUSD": 55.35
     },
     "ARM": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 153.17,
-      "priceUSD": 153.17
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 153.43,
+      "priceUSD": 153.43
     },
     "MRVL": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 147.12,
-      "priceUSD": 147.12
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 146.79,
+      "priceUSD": 146.79
     },
     "ORCL": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 96.56,
-      "priceUSD": 96.56
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 97.18,
+      "priceUSD": 97.18
     },
     "SMCI": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 22.18,
-      "priceUSD": 22.18
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 22.34,
+      "priceUSD": 22.34
     },
     "PLTR": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 184.14,
-      "priceUSD": 184.14
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 184.42,
+      "priceUSD": 184.42
     },
     "CRM": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 182.82,
-      "priceUSD": 182.82
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 183.38,
+      "priceUSD": 183.38
     },
     "NOW": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 85.44,
-      "priceUSD": 85.44
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 86.17,
+      "priceUSD": 86.17
     },
     "PANW": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 469.55,
-      "priceUSD": 469.55
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 471.11,
+      "priceUSD": 471.11
     },
     "CRWD": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 255.94,
-      "priceUSD": 255.94
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 257.23,
+      "priceUSD": 257.23
     },
     "SNOW": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 298.13,
-      "priceUSD": 298.13
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 298.28,
+      "priceUSD": 298.28
     },
     "ANET": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 192.57,
-      "priceUSD": 192.57
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 193.62,
+      "priceUSD": 193.62
     },
     "VRT": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 176.44,
-      "priceUSD": 176.44
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 178.85,
+      "priceUSD": 178.85
     },
     "DELL": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 342.74,
-      "priceUSD": 342.74
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 341.99,
+      "priceUSD": 341.99
     },
     "SNPS": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 410.98,
-      "priceUSD": 410.98
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 419.81,
+      "priceUSD": 419.81
     },
     "CDNS": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 303.3,
-      "priceUSD": 303.3
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 307,
+      "priceUSD": 307
     },
     "COHR": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 231.38,
-      "priceUSD": 231.38
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 230.5,
+      "priceUSD": 230.5
     },
     "CEG": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 239.07,
-      "priceUSD": 239.07
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 240.12,
+      "priceUSD": 240.12
     },
     "VST": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 130.29,
-      "priceUSD": 130.29
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 131.05,
+      "priceUSD": 131.05
     },
     "ETN": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 327.83,
-      "priceUSD": 327.83
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 329.02,
+      "priceUSD": 329.02
     },
     "GEV": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 730.8,
-      "priceUSD": 730.8
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 739.55,
+      "priceUSD": 739.55
     },
     "NEE": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 85.74,
-      "priceUSD": 85.74
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 85.39,
+      "priceUSD": 85.39
     },
     "CCJ": {
       "status": "updated",
       "source": "yahoo",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 65.44,
-      "priceUSD": 65.44
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 65.38,
+      "priceUSD": 65.38
     },
     "2330.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 2130,
-      "priceUSD": 64.64
+      "priceUSD": 64.52
     },
     "2317.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 217,
-      "priceUSD": 6.59
+      "priceUSD": 6.57
     },
     "2454.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
-      "price": 3775,
-      "priceUSD": 114.57
+      "updatedAt": "2026-12-09T04:35:18.370Z",
+      "price": 3640,
+      "priceUSD": 110.26
     },
     "2308.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 1075,
-      "priceUSD": 32.63
+      "priceUSD": 32.56
     },
     "2382.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 266.5,
-      "priceUSD": 8.09
+      "priceUSD": 8.07
     },
     "3711.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 538,
-      "priceUSD": 16.33
+      "priceUSD": 16.3
     },
     "2303.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 88.9,
-      "priceUSD": 2.7
+      "priceUSD": 2.69
     },
     "3008.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 4230,
-      "priceUSD": 128.38
+      "priceUSD": 128.14
     },
     "6669.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 1505,
-      "priceUSD": 45.68
+      "priceUSD": 45.59
     },
     "3231.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 159,
-      "priceUSD": 4.83
+      "priceUSD": 4.82
     },
     "2345.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 1510,
-      "priceUSD": 45.83
+      "priceUSD": 45.74
     },
     "2327.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 358,
-      "priceUSD": 10.86
+      "priceUSD": 10.84
     },
     "3017.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 2615,
-      "priceUSD": 79.36
+      "priceUSD": 79.21
     },
     "2383.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 3980,
-      "priceUSD": 120.79
+      "priceUSD": 120.56
     },
     "3037.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 677,
-      "priceUSD": 20.55
+      "priceUSD": 20.51
     },
     "6488.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 541,
-      "priceUSD": 16.42
+      "priceUSD": 16.39
     },
     "3661.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 4150,
-      "priceUSD": 125.95
+      "priceUSD": 125.71
     },
     "2376.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 248,
-      "priceUSD": 7.53
+      "priceUSD": 7.51
     },
     "3034.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 450.5,
-      "priceUSD": 13.67
+      "priceUSD": 13.65
     },
     "2379.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 724,
-      "priceUSD": 21.97
+      "priceUSD": 21.93
     },
     "5274.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 11215,
-      "priceUSD": 340.36
+      "priceUSD": 339.72
     },
     "3324.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 859,
-      "priceUSD": 26.07
+      "priceUSD": 26.02
     },
     "2301.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 210,
-      "priceUSD": 6.37
+      "priceUSD": 6.36
     },
     "2368.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 787,
-      "priceUSD": 23.88
+      "priceUSD": 23.84
     },
     "1519.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 509,
-      "priceUSD": 15.45
+      "priceUSD": 15.42
     },
     "3443.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 6390,
-      "priceUSD": 193.93
+      "priceUSD": 193.57
     },
     "8046.TW": {
       "status": "updated",
       "source": "twse_mis",
-      "updatedAt": "2026-12-08T19:27:17.836Z",
+      "updatedAt": "2026-12-09T04:35:18.370Z",
       "price": 663,
-      "priceUSD": 20.12
+      "priceUSD": 20.08
     }
   }
 };
@@ -497,8 +497,8 @@ export const COMPANIES = [
     nameZh: '輝達',
     market: 'US',
     sector: 'AI 半導體 / GPU',
-    price: 131.54,
-    priceUSD: 131.54,
+    price: 129.86,
+    priceUSD: 129.86,
     currency: 'USD',
     pe: 54.2,
     fairPE: 40.0,
@@ -517,8 +517,8 @@ export const COMPANIES = [
     nameZh: '蘋果',
     market: 'US',
     sector: '消費性電子 / 生態系',
-    price: 352.39,
-    priceUSD: 352.39,
+    price: 354.05,
+    priceUSD: 354.05,
     currency: 'USD',
     pe: 34.5,
     fairPE: 31.0,
@@ -537,8 +537,8 @@ export const COMPANIES = [
     nameZh: '微軟',
     market: 'US',
     sector: '雲端運算 / 企業軟體',
-    price: 475.75,
-    priceUSD: 475.75,
+    price: 476.88,
+    priceUSD: 476.88,
     currency: 'USD',
     pe: 35.8,
     fairPE: 34.0,
@@ -557,8 +557,8 @@ export const COMPANIES = [
     nameZh: '超微',
     market: 'US',
     sector: 'AI 晶片 / CPU',
-    price: 420.65,
-    priceUSD: 420.65,
+    price: 418.96,
+    priceUSD: 418.96,
     currency: 'USD',
     pe: 46.5,
     fairPE: 35.0,
@@ -577,8 +577,8 @@ export const COMPANIES = [
     nameZh: '博通',
     market: 'US',
     sector: '客製化 AI 晶片 / 網通',
-    price: 309.68,
-    priceUSD: 309.68,
+    price: 312.04,
+    priceUSD: 312.04,
     currency: 'USD',
     pe: 38.2,
     fairPE: 33.0,
@@ -597,8 +597,8 @@ export const COMPANIES = [
     nameZh: '美光',
     market: 'US',
     sector: 'HBM / 記憶體',
-    price: 669.73,
-    priceUSD: 669.73,
+    price: 665.15,
+    priceUSD: 665.15,
     currency: 'USD',
     pe: 13.8,
     fairPE: 18.5,
@@ -617,8 +617,8 @@ export const COMPANIES = [
     nameZh: '高通',
     market: 'US',
     sector: '行動晶片 / 邊緣 AI',
-    price: 156.34,
-    priceUSD: 156.34,
+    price: 156.7,
+    priceUSD: 156.7,
     currency: 'USD',
     pe: 15.2,
     fairPE: 20.0,
@@ -637,8 +637,8 @@ export const COMPANIES = [
     nameZh: '應用材料',
     market: 'US',
     sector: '半導體前段設備',
-    price: 315.73,
-    priceUSD: 315.73,
+    price: 316.38,
+    priceUSD: 316.38,
     currency: 'USD',
     pe: 19.4,
     fairPE: 24.0,
@@ -657,8 +657,8 @@ export const COMPANIES = [
     nameZh: '特斯拉',
     market: 'US',
     sector: '電動車 / 自駕能源',
-    price: 361.29,
-    priceUSD: 361.29,
+    price: 364.7,
+    priceUSD: 364.7,
     currency: 'USD',
     pe: 84.0,
     fairPE: 45.0,
@@ -677,8 +677,8 @@ export const COMPANIES = [
     nameZh: '臉書',
     market: 'US',
     sector: '社群平台 / AI 廣告',
-    price: 661.57,
-    priceUSD: 661.57,
+    price: 660.62,
+    priceUSD: 660.62,
     currency: 'USD',
     pe: 25.4,
     fairPE: 26.5,
@@ -697,8 +697,8 @@ export const COMPANIES = [
     nameZh: '亞馬遜',
     market: 'US',
     sector: '雲端 AWS / 電商',
-    price: 259.68,
-    priceUSD: 259.68,
+    price: 259.43,
+    priceUSD: 259.43,
     currency: 'USD',
     pe: 41.8,
     fairPE: 34.0,
@@ -717,8 +717,8 @@ export const COMPANIES = [
     nameZh: '谷歌',
     market: 'US',
     sector: '搜尋引擎 / 雲端 AI',
-    price: 286.56,
-    priceUSD: 286.56,
+    price: 284.55,
+    priceUSD: 284.55,
     currency: 'USD',
     pe: 20.6,
     fairPE: 25.5,
@@ -737,8 +737,8 @@ export const COMPANIES = [
     nameZh: '艾司摩爾',
     market: 'US',
     sector: 'EUV 微影設備獨占',
-    price: 1336.63,
-    priceUSD: 1336.63,
+    price: 1329.57,
+    priceUSD: 1329.57,
     currency: 'USD',
     pe: 34.8,
     fairPE: 36.0,
@@ -757,8 +757,8 @@ export const COMPANIES = [
     nameZh: '科林研發',
     market: 'US',
     sector: '蝕刻 / 沉積半導體設備',
-    price: 188.77,
-    priceUSD: 188.77,
+    price: 188.97,
+    priceUSD: 188.97,
     currency: 'USD',
     pe: 21.8,
     fairPE: 26.5,
@@ -777,8 +777,8 @@ export const COMPANIES = [
     nameZh: '科磊',
     market: 'US',
     sector: '晶圓檢測 / 良率控管',
-    price: 139.18,
-    priceUSD: 139.18,
+    price: 139.71,
+    priceUSD: 139.71,
     currency: 'USD',
     pe: 26.4,
     fairPE: 26.0,
@@ -797,8 +797,8 @@ export const COMPANIES = [
     nameZh: '英特爾',
     market: 'US',
     sector: 'x86 CPU / 晶圓代工',
-    price: 55.16,
-    priceUSD: 55.16,
+    price: 55.35,
+    priceUSD: 55.35,
     currency: 'USD',
     pe: 18.2,
     fairPE: 23.0,
@@ -817,8 +817,8 @@ export const COMPANIES = [
     nameZh: '安謀',
     market: 'US',
     sector: 'CPU 架構矽智財 IP',
-    price: 153.17,
-    priceUSD: 153.17,
+    price: 153.43,
+    priceUSD: 153.43,
     currency: 'USD',
     pe: 86.5,
     fairPE: 50.0,
@@ -837,8 +837,8 @@ export const COMPANIES = [
     nameZh: '邁威爾',
     market: 'US',
     sector: '客製化 AI ASIC / 光通訊',
-    price: 147.12,
-    priceUSD: 147.12,
+    price: 146.79,
+    priceUSD: 146.79,
     currency: 'USD',
     pe: 35.6,
     fairPE: 34.0,
@@ -857,8 +857,8 @@ export const COMPANIES = [
     nameZh: '甲骨文',
     market: 'US',
     sector: '雲端資料庫 / AI 算力',
-    price: 96.56,
-    priceUSD: 96.56,
+    price: 97.18,
+    priceUSD: 97.18,
     currency: 'USD',
     pe: 42.5,
     fairPE: 30.0,
@@ -877,8 +877,8 @@ export const COMPANIES = [
     nameZh: '美超微',
     market: 'US',
     sector: '液冷 AI 伺服器機櫃',
-    price: 22.18,
-    priceUSD: 22.18,
+    price: 22.34,
+    priceUSD: 22.34,
     currency: 'USD',
     pe: 13.8,
     fairPE: 20.0,
@@ -899,8 +899,8 @@ export const COMPANIES = [
     nameZh: '帕蘭泰爾',
     market: 'US',
     sector: 'AI 決策平台 / 國防軟體',
-    price: 184.14,
-    priceUSD: 184.14,
+    price: 184.42,
+    priceUSD: 184.42,
     currency: 'USD',
     pe: 148.0,
     fairPE: 65.0,
@@ -919,8 +919,8 @@ export const COMPANIES = [
     nameZh: '賽富時',
     market: 'US',
     sector: '企業雲端 CRM / AI 代理',
-    price: 182.82,
-    priceUSD: 182.82,
+    price: 183.38,
+    priceUSD: 183.38,
     currency: 'USD',
     pe: 31.2,
     fairPE: 32.0,
@@ -939,8 +939,8 @@ export const COMPANIES = [
     nameZh: '服務現',
     market: 'US',
     sector: '企業流程自動化 / AI 平台',
-    price: 85.44,
-    priceUSD: 85.44,
+    price: 86.17,
+    priceUSD: 86.17,
     currency: 'USD',
     pe: 64.5,
     fairPE: 48.0,
@@ -959,8 +959,8 @@ export const COMPANIES = [
     nameZh: '派拓網路',
     market: 'US',
     sector: '企業資安平台 / 雲端防護',
-    price: 469.55,
-    priceUSD: 469.55,
+    price: 471.11,
+    priceUSD: 471.11,
     currency: 'USD',
     pe: 52.4,
     fairPE: 42.0,
@@ -979,8 +979,8 @@ export const COMPANIES = [
     nameZh: '群擊資安',
     market: 'US',
     sector: '端點 AI 資安防護',
-    price: 255.94,
-    priceUSD: 255.94,
+    price: 257.23,
+    priceUSD: 257.23,
     currency: 'USD',
     pe: 74.2,
     fairPE: 52.0,
@@ -999,8 +999,8 @@ export const COMPANIES = [
     nameZh: '雪花資料雲',
     market: 'US',
     sector: '雲端資料倉儲 / AI 資料平台',
-    price: 298.13,
-    priceUSD: 298.13,
+    price: 298.28,
+    priceUSD: 298.28,
     currency: 'USD',
     pe: 42.0,
     fairPE: 54.0,
@@ -1021,8 +1021,8 @@ export const COMPANIES = [
     nameZh: '阿里斯塔網路',
     market: 'US',
     sector: 'AI 資料中心高速交換器',
-    price: 192.57,
-    priceUSD: 192.57,
+    price: 193.62,
+    priceUSD: 193.62,
     currency: 'USD',
     pe: 46.8,
     fairPE: 38.0,
@@ -1041,8 +1041,8 @@ export const COMPANIES = [
     nameZh: '維諦電力散熱',
     market: 'US',
     sector: 'AI 資料中心電力與液冷',
-    price: 176.44,
-    priceUSD: 176.44,
+    price: 178.85,
+    priceUSD: 178.85,
     currency: 'USD',
     pe: 36.2,
     fairPE: 35.0,
@@ -1061,8 +1061,8 @@ export const COMPANIES = [
     nameZh: '戴爾',
     market: 'US',
     sector: '企業 AI 伺服器與儲存系統',
-    price: 342.74,
-    priceUSD: 342.74,
+    price: 341.99,
+    priceUSD: 341.99,
     currency: 'USD',
     pe: 14.6,
     fairPE: 19.5,
@@ -1081,8 +1081,8 @@ export const COMPANIES = [
     nameZh: '新思科技',
     market: 'US',
     sector: '半導體 EDA 軟體 / IP 龍頭',
-    price: 410.98,
-    priceUSD: 410.98,
+    price: 419.81,
+    priceUSD: 419.81,
     currency: 'USD',
     pe: 38.5,
     fairPE: 40.0,
@@ -1101,8 +1101,8 @@ export const COMPANIES = [
     nameZh: '益華電腦',
     market: 'US',
     sector: '晶片設計 EDA / 系統模擬',
-    price: 303.3,
-    priceUSD: 303.3,
+    price: 307,
+    priceUSD: 307,
     currency: 'USD',
     pe: 48.2,
     fairPE: 40.0,
@@ -1121,8 +1121,8 @@ export const COMPANIES = [
     nameZh: '高意光通訊',
     market: 'US',
     sector: '800G 光收發模組 / 雷射晶片',
-    price: 231.38,
-    priceUSD: 231.38,
+    price: 230.5,
+    priceUSD: 230.5,
     currency: 'USD',
     pe: 24.5,
     fairPE: 31.0,
@@ -1143,8 +1143,8 @@ export const COMPANIES = [
     nameZh: '星座能源',
     market: 'US',
     sector: '美國核能發電 / AI 零碳電力',
-    price: 239.07,
-    priceUSD: 239.07,
+    price: 240.12,
+    priceUSD: 240.12,
     currency: 'USD',
     pe: 28.4,
     fairPE: 24.0,
@@ -1163,8 +1163,8 @@ export const COMPANIES = [
     nameZh: '維斯特拉能源',
     market: 'US',
     sector: '核能與天然氣基載發電',
-    price: 130.29,
-    priceUSD: 130.29,
+    price: 131.05,
+    priceUSD: 131.05,
     currency: 'USD',
     pe: 22.8,
     fairPE: 23.0,
@@ -1183,8 +1183,8 @@ export const COMPANIES = [
     nameZh: '伊頓電力',
     market: 'US',
     sector: '資料中心配電與重電設備',
-    price: 327.83,
-    priceUSD: 327.83,
+    price: 329.02,
+    priceUSD: 329.02,
     currency: 'USD',
     pe: 30.8,
     fairPE: 28.5,
@@ -1203,8 +1203,8 @@ export const COMPANIES = [
     nameZh: '奇異維諾瓦',
     market: 'US',
     sector: '燃氣渦輪機 / 電網現代化',
-    price: 730.8,
-    priceUSD: 730.8,
+    price: 739.55,
+    priceUSD: 739.55,
     currency: 'USD',
     pe: 48.5,
     fairPE: 36.0,
@@ -1223,8 +1223,8 @@ export const COMPANIES = [
     nameZh: '新紀元能源',
     market: 'US',
     sector: '再生能源與公用事業電網',
-    price: 85.74,
-    priceUSD: 85.74,
+    price: 85.39,
+    priceUSD: 85.39,
     currency: 'USD',
     pe: 20.2,
     fairPE: 24.5,
@@ -1243,8 +1243,8 @@ export const COMPANIES = [
     nameZh: '卡梅科核能燃料',
     market: 'US',
     sector: '核能鈾礦開採與燃料供應',
-    price: 65.44,
-    priceUSD: 65.44,
+    price: 65.38,
+    priceUSD: 65.38,
     currency: 'USD',
     pe: 36.4,
     fairPE: 35.0,
@@ -1267,7 +1267,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '晶圓代工 / 先進製程',
     price: 2130,
-    priceUSD: 64.64,
+    priceUSD: 64.52,
     currency: 'TWD',
     pe: 21.5,
     fairPE: 26.0,
@@ -1288,7 +1288,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器 / 電子代工',
     price: 217,
-    priceUSD: 6.59,
+    priceUSD: 6.57,
     currency: 'TWD',
     pe: 14.5,
     fairPE: 18.0,
@@ -1308,8 +1308,8 @@ export const COMPANIES = [
     nameZh: '聯發科',
     market: 'TW',
     sector: 'IC 設計 / 行動與邊緣 AI',
-    price: 3775,
-    priceUSD: 114.57,
+    price: 3640,
+    priceUSD: 110.26,
     currency: 'TWD',
     pe: 20.8,
     fairPE: 21.5,
@@ -1330,7 +1330,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '電源管理 / 液冷散熱',
     price: 1075,
-    priceUSD: 32.63,
+    priceUSD: 32.56,
     currency: 'TWD',
     pe: 28.6,
     fairPE: 23.0,
@@ -1351,7 +1351,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '雲端 AI 伺服器代工',
     price: 266.5,
-    priceUSD: 8.09,
+    priceUSD: 8.07,
     currency: 'TWD',
     pe: 20.4,
     fairPE: 20.0,
@@ -1372,7 +1372,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '半導體先進封測',
     price: 538,
-    priceUSD: 16.33,
+    priceUSD: 16.3,
     currency: 'TWD',
     pe: 18.2,
     fairPE: 18.0,
@@ -1393,7 +1393,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '成熟製程晶圓代工',
     price: 88.9,
-    priceUSD: 2.7,
+    priceUSD: 2.69,
     currency: 'TWD',
     pe: 11.2,
     fairPE: 14.5,
@@ -1414,7 +1414,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '高階光學鏡頭',
     price: 4230,
-    priceUSD: 128.38,
+    priceUSD: 128.14,
     currency: 'TWD',
     pe: 13.8,
     fairPE: 18.0,
@@ -1435,7 +1435,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '超大型資料中心伺服器',
     price: 1505,
-    priceUSD: 45.68,
+    priceUSD: 45.59,
     currency: 'TWD',
     pe: 25.4,
     fairPE: 20.5,
@@ -1456,7 +1456,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 運算基板 / 伺服器',
     price: 159,
-    priceUSD: 4.83,
+    priceUSD: 4.82,
     currency: 'TWD',
     pe: 16.8,
     fairPE: 16.5,
@@ -1477,7 +1477,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '800G 高速 AI 交換器',
     price: 1510,
-    priceUSD: 45.83,
+    priceUSD: 45.74,
     currency: 'TWD',
     pe: 32.5,
     fairPE: 25.0,
@@ -1498,7 +1498,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '被動元件 / 高階感測',
     price: 358,
-    priceUSD: 10.86,
+    priceUSD: 10.84,
     currency: 'TWD',
     pe: 12.6,
     fairPE: 16.5,
@@ -1519,7 +1519,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器液冷散熱',
     price: 2615,
-    priceUSD: 79.36,
+    priceUSD: 79.21,
     currency: 'TWD',
     pe: 31.2,
     fairPE: 24.0,
@@ -1540,7 +1540,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器高階 CCL',
     price: 3980,
-    priceUSD: 120.79,
+    priceUSD: 120.56,
     currency: 'TWD',
     pe: 19.6,
     fairPE: 20.0,
@@ -1561,7 +1561,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'ABF 高階晶片載板',
     price: 677,
-    priceUSD: 20.55,
+    priceUSD: 20.51,
     currency: 'TWD',
     pe: 15.2,
     fairPE: 20.5,
@@ -1582,7 +1582,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '12 吋半導體矽晶圓',
     price: 541,
-    priceUSD: 16.42,
+    priceUSD: 16.39,
     currency: 'TWD',
     pe: 14.8,
     fairPE: 19.0,
@@ -1603,7 +1603,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '雲端客製化 AI ASIC',
     price: 4150,
-    priceUSD: 125.95,
+    priceUSD: 125.71,
     currency: 'TWD',
     pe: 34.5,
     fairPE: 26.0,
@@ -1624,7 +1624,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器 / 高階顯卡',
     price: 248,
-    priceUSD: 7.53,
+    priceUSD: 7.51,
     currency: 'TWD',
     pe: 15.4,
     fairPE: 19.5,
@@ -1645,7 +1645,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'OLED 顯示驅動 IC',
     price: 450.5,
-    priceUSD: 13.67,
+    priceUSD: 13.65,
     currency: 'TWD',
     pe: 14.1,
     fairPE: 17.5,
@@ -1666,7 +1666,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'Wi-Fi 7 / 乙太網通晶片',
     price: 724,
-    priceUSD: 21.97,
+    priceUSD: 21.93,
     currency: 'TWD',
     pe: 16.2,
     fairPE: 19.5,
@@ -1689,7 +1689,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '伺服器 BMC 遠端管理晶片',
     price: 11215,
-    priceUSD: 340.36,
+    priceUSD: 339.72,
     currency: 'TWD',
     pe: 46.5,
     fairPE: 36.0,
@@ -1710,7 +1710,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器液冷散熱板',
     price: 859,
-    priceUSD: 26.07,
+    priceUSD: 26.02,
     currency: 'TWD',
     pe: 24.8,
     fairPE: 24.0,
@@ -1731,7 +1731,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器電源與液冷機櫃',
     price: 210,
-    priceUSD: 6.37,
+    priceUSD: 6.36,
     currency: 'TWD',
     pe: 14.8,
     fairPE: 18.5,
@@ -1752,7 +1752,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'AI 伺服器高層數 PCB 龍頭',
     price: 787,
-    priceUSD: 23.88,
+    priceUSD: 23.84,
     currency: 'TWD',
     pe: 16.4,
     fairPE: 20.5,
@@ -1773,7 +1773,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '重電變壓器 / 美國 AI 電網',
     price: 509,
-    priceUSD: 15.45,
+    priceUSD: 15.42,
     currency: 'TWD',
     pe: 34.2,
     fairPE: 26.0,
@@ -1794,7 +1794,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: '台積電旗下 AI ASIC 設計服務',
     price: 6390,
-    priceUSD: 193.93,
+    priceUSD: 193.57,
     currency: 'TWD',
     pe: 35.8,
     fairPE: 34.0,
@@ -1815,7 +1815,7 @@ export const COMPANIES = [
     market: 'TW',
     sector: 'ABF / BT 高階晶片載板',
     price: 663,
-    priceUSD: 20.12,
+    priceUSD: 20.08,
     currency: 'TWD',
     pe: 22.4,
     fairPE: 25.0,
