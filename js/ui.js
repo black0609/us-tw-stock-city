@@ -1,8 +1,20 @@
 /**
  * js/ui.js
  * Dark glassmorphism HUD, Inspector Drawer, Scenario & Layer Controls,
- * Quick Directory, and Hover Tooltip in Traditional Chinese.
+ * Quick Directory, Correlation Evaluation, and Hover Tooltip in Traditional Chinese.
  */
+
+import {
+  CORRELATION_META,
+  classifyCorrelation,
+  getCompanyCorrelation as defaultGetCompanyCorrelation,
+  getLinkCorrelation as defaultGetLinkCorrelation,
+} from './correlations.js';
+import {
+  LEVERAGE_META,
+  classifyLeverage,
+  getCompanyLeverage as defaultGetCompanyLeverage,
+} from './leverage.js';
 
 const VALUATION_META = {
   expensive: { label: '昂貴', cls: 'badge-expensive', dot: 'dot-expensive' },
@@ -21,6 +33,23 @@ const DEFAULT_SCENARIO_LABELS = {
   ai_boom: { name: 'AI 缺貨塞車潮', desc: 'AI 算力與先進封裝需求暴增，關鍵供應鏈出現嚴重缺貨塞車。' },
   slowdown: { name: '景氣循環降溫', desc: '終端需求放緩，庫存去化使多數路段車速放慢。' },
 };
+
+function formatCorrValue(r, decimals = 2) {
+  const num = Number(r);
+  if (r == null || !Number.isFinite(num)) return 'N/A';
+  return `${num >= 0 ? '+' : ''}${num.toFixed(decimals)}`;
+}
+
+function renderCorrBipolarBar(r, barCls = 'neutral') {
+  const num = Number(r);
+  const clamped = Number.isFinite(num) ? Math.max(-1, Math.min(1, num)) : 0;
+  const widthPct = Math.abs(clamped) * 50;
+  const leftPct = clamped >= 0 ? 50 : 50 - widthPct;
+  return `<div class="corr-bar-track" aria-hidden="true">
+    <div class="corr-bar-zero"></div>
+    <div class="corr-bar-fill ${escapeHtml(barCls)}" style="left:${leftPct.toFixed(1)}%;width:${widthPct.toFixed(1)}%"></div>
+  </div>`;
+}
 
 function escapeHtml(str) {
   if (str == null) return '';
@@ -204,7 +233,11 @@ export function initUI({
   scenarios = null,
   initialScenario = 'normal',
   marketMeta = null,
+  correlationMeta = CORRELATION_META,
   getCompanyById,
+  getLinkCorrelation = defaultGetLinkCorrelation,
+  getCompanyCorrelation = defaultGetCompanyCorrelation,
+  getCompanyLeverage = defaultGetCompanyLeverage,
   onMarketFilterChange,
   onCameraPreset,
   onRoadVisibilityChange,
@@ -218,6 +251,7 @@ export function initUI({
   let currentLinks = links;
   let currentScenarioId = initialScenario;
   let currentMarketMeta = marketMeta;
+  const corrWindowDays = correlationMeta?.windowDays || 90;
   let activeInspector = null; // { type: 'company'|'link', id: string }
   let dirTab = 'buy';
   let dirQuery = '';
@@ -530,11 +564,18 @@ export function initUI({
           const dirText = isOutgoing ? '→ 輸出至' : '← 來自';
           const stMeta = STATUS_META[l.status] || STATUS_META.moderate;
           const pct = formatSpeedPct(l.speedKmh);
+          const linkCorr = getLinkCorrelation ? getLinkCorrelation(l.id) : null;
+          const corrPillHtml = linkCorr
+            ? `<span class="corr-pill ${linkCorr.cls}" title="近 ${corrWindowDays} 交易日股價報酬率 Pearson 相關係數：${escapeHtml(linkCorr.label)} (n=${linkCorr.n})">r ${escapeHtml(formatCorrValue(linkCorr.r, 2))}</span>`
+            : '';
 
           return `<div class="road-card" data-fly-company="${escapeHtml(partnerId)}" data-link-id="${escapeHtml(l.id)}">
             <div class="road-card-top">
               <div class="road-partner"><span class="road-dir">${dirText}</span>${escapeHtml(partnerLabel)}</div>
-              <span class="badge ${stMeta.cls}">${stMeta.label}</span>
+              <div class="road-card-badges">
+                ${corrPillHtml}
+                <span class="badge ${stMeta.cls}">${stMeta.label}</span>
+              </div>
             </div>
             <div class="road-label-text">${escapeHtml(l.label || '')}</div>
             <div class="speed-row">
@@ -546,6 +587,63 @@ export function initUI({
           </div>`;
         })
         .join('')}
+    </div>`;
+  }
+
+  function renderCorrelationPeerRows(peers) {
+    if (!Array.isArray(peers) || peers.length === 0) {
+      return '<div class="insp-subname" style="padding:4px 0;">暫無足夠歷史交易資料</div>';
+    }
+    return `<div class="corr-peer-list">
+      ${peers
+        .map((peer) => {
+          const comp = getCompanyById ? getCompanyById(peer.id) : null;
+          const name = comp ? comp.nameZh || comp.name : peer.id;
+          const ticker = comp ? comp.ticker : peer.id;
+          const marketTag = comp?.market === 'TW' ? '台' : '美';
+          const clsInfo = classifyCorrelation(peer.r);
+          return `<button type="button" class="corr-peer-row" data-fly-company="${escapeHtml(peer.id)}" title="${escapeHtml(clsInfo.label)} · 近 ${peer.n} 個對齊交易日">
+            <div class="corr-peer-left">
+              <div class="corr-peer-name">
+                <span>${escapeHtml(name)}</span>
+                ${peer.isLinked ? '<span class="corr-linked-tag">供需鏈</span>' : ''}
+              </div>
+              <div class="corr-peer-ticker">${escapeHtml(ticker)} · ${marketTag}</div>
+            </div>
+            <div class="corr-peer-right">
+              ${renderCorrBipolarBar(peer.r, clsInfo.barCls)}
+              <span class="corr-val corr-text-${clsInfo.barCls}">${escapeHtml(formatCorrValue(peer.r, 2))}</span>
+            </div>
+          </button>`;
+        })
+        .join('')}
+    </div>`;
+  }
+
+  function renderCompanyCorrelationSection(companyId) {
+    const profile = getCompanyCorrelation ? getCompanyCorrelation(companyId) : null;
+    if (!profile) return '';
+
+    const avgCls = profile.avgClassification || classifyCorrelation(profile.avgLinkCorr);
+    const avgBadgeHtml =
+      profile.avgLinkCorr != null
+        ? `<span class="badge ${avgCls.cls}" data-testid="company-avg-corr">供需平均 r ${escapeHtml(formatCorrValue(profile.avgLinkCorr, 2))} · ${escapeHtml(avgCls.shortLabel)}</span>`
+        : '<span class="badge corr-badge-neutral">無直接供需連線</span>';
+
+    return `<div class="corr-section" data-testid="company-correlation-section">
+      <div class="corr-section-header">
+        <span class="corr-section-title">📊 相關係數評估 (${corrWindowDays}D)</span>
+        ${avgBadgeHtml}
+      </div>
+      <div class="corr-section-sub">近 ${corrWindowDays} 交易日報酬率 Pearson r（美台跨市場已對齊次日）· 點擊個股飛往檢視</div>
+      <div class="corr-group">
+        <div class="corr-group-label">高度連動個股 Top ${profile.topPositive?.length || 0}（高正相關）</div>
+        ${renderCorrelationPeerRows(profile.topPositive)}
+      </div>
+      <div class="corr-group">
+        <div class="corr-group-label">低相關 / 背離個股 Top ${profile.topDivergent?.length || 0}</div>
+        ${renderCorrelationPeerRows(profile.topDivergent)}
+      </div>
     </div>`;
   }
 
@@ -640,6 +738,24 @@ export function initUI({
         : '';
 
     const peDiff = company.fairPE ? `${company.pe}x / 合理 ${company.fairPE}x` : `${company.pe}x`;
+    const correlationSectionHtml = renderCompanyCorrelationSection(company.id);
+
+    const lev = getCompanyLeverage ? getCompanyLeverage(company.id) : null;
+    const levRisk = lev?.risk || classifyLeverage(lev);
+    const deValueText = lev?.negativeEquity
+      ? '負淨值'
+      : lev?.debtToEquityPct != null
+        ? `${Number(lev.debtToEquityPct).toFixed(1)}%`
+        : '-';
+    const drValueText =
+      lev?.debtRatioPct != null ? `${Number(lev.debtRatioPct).toFixed(1)}%` : '-';
+    const levDateSub = lev?.asOfDate
+      ? `有息負債/淨值 · ${lev.periodType === 'annual' ? '年報' : '季報'} ${lev.asOfDate}`
+      : '有息負債 / 股東權益';
+    const drSub =
+      lev?.financingDebtRatioPct != null
+        ? `總負債/總資產 · 融資佔資產 ${Number(lev.financingDebtRatioPct).toFixed(1)}%`
+        : '總負債 / 總資產';
 
     elDrawerContent.innerHTML = `
       <div class="insp-title-block">
@@ -678,9 +794,24 @@ export function initUI({
           <span class="metric-value">${company.dividendYield != null ? `${company.dividendYield}%` : '-'}</span>
           <span class="metric-sub">股息回報</span>
         </div>
+        <div class="metric-card" data-testid="metric-debt-to-equity" title="${escapeHtml(levRisk.note)}">
+          <div class="metric-label-row">
+            <span class="metric-label">融資負債比 (D/E)</span>
+            <span class="lev-pill ${levRisk.cls}">${escapeHtml(levRisk.label)}</span>
+          </div>
+          <span class="metric-value ${levRisk.textCls}">${escapeHtml(deValueText)}</span>
+          <span class="metric-sub">${escapeHtml(levDateSub)}</span>
+        </div>
+        <div class="metric-card" data-testid="metric-debt-ratio" title="總負債佔總資產比率與有息融資佔總資產比率">
+          <span class="metric-label">總負債比率</span>
+          <span class="metric-value">${escapeHtml(drValueText)}</span>
+          <span class="metric-sub">${escapeHtml(drSub)}</span>
+        </div>
       </div>
 
       ${company.summary ? `<div class="insp-summary">${escapeHtml(company.summary)}</div>` : ''}
+
+      ${correlationSectionHtml}
 
       <div>
         <div class="insp-section-title">
@@ -699,7 +830,7 @@ export function initUI({
       </div>
     `;
 
-    elDrawerContent.querySelectorAll('.road-card').forEach((card) => {
+    elDrawerContent.querySelectorAll('.road-card, .corr-peer-row').forEach((card) => {
       card.addEventListener('click', () => {
         const targetCompanyId = card.dataset.flyCompany;
         if (targetCompanyId) onSelectCompany?.(targetCompanyId);
@@ -725,6 +856,34 @@ export function initUI({
       : '<span class="badge badge-demand">需求鏈 Demand</span>';
     const stMeta = STATUS_META[link.status] || STATUS_META.moderate;
     const pct = formatSpeedPct(link.speedKmh);
+
+    const linkCorr = getLinkCorrelation ? getLinkCorrelation(link.id) : null;
+    const corrCls = linkCorr || classifyCorrelation(null);
+    const isCrossMarket =
+      fromComp && toComp && fromComp.market && toComp.market && fromComp.market !== toComp.market;
+    const corrSampleText = linkCorr
+      ? `樣本：近 ${linkCorr.n} 個對齊交易日${isCrossMarket ? '（美股收盤 → 次日台股）' : ''}`
+      : '暫無足夠歷史交易日重疊樣本';
+
+    const roadCorrHtml = `<div class="corr-road-box" data-testid="road-correlation-card">
+      <div class="road-speed-big">
+        <div>
+          <div class="metric-label">上下游股價相關係數 (${corrWindowDays}D Pearson r)</div>
+          <div class="corr-road-number corr-text-${corrCls.barCls}" data-testid="road-correlation-value">
+            ${escapeHtml(formatCorrValue(linkCorr?.r, 3))}
+          </div>
+        </div>
+        <span class="badge ${corrCls.cls}">${escapeHtml(corrCls.label)}</span>
+      </div>
+      ${renderCorrBipolarBar(linkCorr?.r, corrCls.barCls)}
+      <div class="tt-row">
+        <span>-1.0 (反向背離)</span>
+        <span>0 (獨立)</span>
+        <span>+1.0 (高度同向)</span>
+      </div>
+      <div class="corr-road-insight">${escapeHtml(corrCls.linkInsight)}</div>
+      <div class="corr-road-meta">${escapeHtml(corrSampleText)}</div>
+    </div>`;
 
     elDrawerContent.innerHTML = `
       <div class="insp-title-block">
@@ -754,6 +913,8 @@ export function initUI({
           <span>120 km/h (極強需求)</span>
         </div>
       </div>
+
+      ${roadCorrHtml}
 
       ${link.note ? `<div class="insp-summary">${escapeHtml(link.note)}</div>` : ''}
 
@@ -819,6 +980,10 @@ export function initUI({
       const toName = toComp ? toComp.ticker : data.to;
       const stMeta = STATUS_META[data.status] || STATUS_META.moderate;
       const typeLabel = data.type === 'supply' ? '供應鏈' : '需求鏈';
+      const linkCorr = getLinkCorrelation ? getLinkCorrelation(data.id) : null;
+      const ttCorrRow = linkCorr
+        ? `<div class="tt-row"><span>股價相關 (${corrWindowDays}D)</span><strong class="corr-text-${linkCorr.barCls}">r = ${escapeHtml(formatCorrValue(linkCorr.r, 2))} · ${escapeHtml(linkCorr.shortLabel)}</strong></div>`
+        : '';
       elTooltip.innerHTML = `
         <div class="tt-header">
           <span class="tt-title">${escapeHtml(fromName)} → ${escapeHtml(toName)}</span>
@@ -826,6 +991,7 @@ export function initUI({
         </div>
         <div class="tt-row"><span>${typeLabel}</span><strong>${escapeHtml(data.label || '')}</strong></div>
         <div class="tt-row"><span>即時車速</span><strong class="speed-val ${stMeta.bar}">${Math.round(data.speedKmh)} km/h</strong></div>
+        ${ttCorrRow}
       `;
     }
 

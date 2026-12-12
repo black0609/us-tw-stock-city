@@ -39,21 +39,62 @@ jobs:
           FORCE_WRITE: ${{ inputs.force == true && '--force' || '' }}
         run: node scripts/update-prices.mjs $FORCE_WRITE
 
-      - name: Verify js/data.js syntax
-        run: node --check js/data.js
+      - name: Refresh 90D correlation matrix (daily or when forced)
+        env:
+          FORCE_CORR: ${{ inputs.force == true && '1' || '0' }}
+        run: |
+          node -e "
+            import('./js/correlations.js').then((m) => {
+              const ageHours = (Date.now() - Date.parse(m.CORRELATION_META?.updatedAt || 0)) / 36e5;
+              const shouldRun = process.env.FORCE_CORR === '1' || !Number.isFinite(ageHours) || ageHours >= 18;
+              process.exit(shouldRun ? 0 : 10);
+            }).catch(() => process.exit(0));
+          " && node scripts/update-correlations.mjs || {
+            code=$?
+            if [ "$code" -eq 10 ]; then
+              echo "Correlations updated within 18h; skipping refresh."
+            else
+              exit "$code"
+            fi
+          }
+
+      - name: Refresh quarterly financing debt ratios (weekly or when forced)
+        env:
+          FORCE_LEV: ${{ inputs.force == true && '1' || '0' }}
+        run: |
+          node -e "
+            import('./js/leverage.js').then((m) => {
+              const ageHours = (Date.now() - Date.parse(m.LEVERAGE_META?.updatedAt || 0)) / 36e5;
+              const shouldRun = process.env.FORCE_LEV === '1' || !Number.isFinite(ageHours) || ageHours >= 168;
+              process.exit(shouldRun ? 0 : 10);
+            }).catch(() => process.exit(0));
+          " && node scripts/update-leverage.mjs || {
+            code=$?
+            if [ "$code" -eq 10 ]; then
+              echo "Leverage ratios updated within 7 days; skipping refresh."
+            else
+              exit "$code"
+            fi
+          }
+
+      - name: Verify js/data.js, js/correlations.js, and js/leverage.js syntax
+        run: |
+          node --check js/data.js
+          node --check js/correlations.js
+          node --check js/leverage.js
 
       - name: Run test suite
         run: npm test
 
-      - name: Commit and push updated prices
+      - name: Commit and push updated prices, correlations, and leverage ratios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet js/data.js; then
-            git add js/data.js
-            git commit -m "chore(data): hourly live US/TW stock price sync"
+          if ! git diff --quiet js/data.js js/correlations.js js/leverage.js; then
+            git add js/data.js js/correlations.js js/leverage.js
+            git commit -m "chore(data): hourly live US/TW stock price, correlation & leverage sync"
             git pull --rebase --autostash origin main
             git push origin main
           else
-            echo "No price or FX changes detected; skipping commit and deploy."
+            echo "No price, FX, correlation, or leverage changes detected; skipping commit and deploy."
           fi
