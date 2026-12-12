@@ -6,6 +6,8 @@
   "description": "US & Taiwan Stock Supply & Demand 3D City with live quote updates and hourly Netlify sync",
   "scripts": {
     "update:prices": "node scripts/update-prices.mjs",
+    "update:correlations": "node scripts/update-correlations.mjs",
+    "update:leverage": "node scripts/update-leverage.mjs",
     "hourly:sync": "node scripts/update-prices.mjs --deploy",
     "test": "node --test tests/*.test.mjs"
   },

@@ -18,6 +18,15 @@ import {
 import { createCityEnvironment, createBuildings } from './buildings.js';
 import { createRoadNetwork } from './roads.js';
 import { initUI } from './ui.js';
+import {
+  CORRELATION_META,
+  getCompanyCorrelation,
+  getLinkCorrelation,
+} from './correlations.js';
+import {
+  LEVERAGE_META,
+  getCompanyLeverage,
+} from './leverage.js';
 
 // ==========================================================================
 // 1. Scene, Renderer, Camera & Controls
@@ -327,6 +336,11 @@ window.__STOCK_CITY__ = {
   VALUATION_COLORS,
   COMPANIES,
   MARKET_META: activeMarketMeta,
+  CORRELATION_META,
+  getLinkCorrelation,
+  getCompanyCorrelation,
+  LEVERAGE_META,
+  getCompanyLeverage,
   selectCompany,
   selectLink,
 };
