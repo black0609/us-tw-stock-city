@@ -4,8 +4,8 @@
  */
 
 export const CORRELATION_META = {
-  "updatedAt": "2026-12-15T10:37:01.849Z",
-  "updatedAtTaipei": "2026-12-15 18:37:01 (Asia/Taipei)",
+  "updatedAt": "2026-12-16T04:57:19.835Z",
+  "updatedAtTaipei": "2026-12-16 12:57:19 (Asia/Taipei)",
   "timezone": "Asia/Taipei",
   "windowDays": 90,
   "minOverlap": 20,
@@ -18,7 +18,7 @@ export const CORRELATION_META = {
     "totalLinks": 104,
     "computedLinks": 104,
     "avgLinkCorrelation": 0.387,
-    "strongPositiveLinks": 8,
+    "strongPositiveLinks": 9,
     "divergentLinks": 14
   }
 };
@@ -105,19 +105,19 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L21": {
-    "r": 0.67,
+    "r": 0.669,
     "n": 90
   },
   "L22": {
-    "r": 0.637,
+    "r": 0.636,
     "n": 90
   },
   "L23": {
-    "r": 0.616,
+    "r": 0.618,
     "n": 90
   },
   "L24": {
-    "r": 0.79,
+    "r": 0.793,
     "n": 90
   },
   "L25": {
@@ -181,11 +181,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L40": {
-    "r": 0.599,
+    "r": 0.602,
     "n": 90
   },
   "L41": {
-    "r": 0.627,
+    "r": 0.631,
     "n": 90
   },
   "L42": {
@@ -209,7 +209,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L47": {
-    "r": 0.703,
+    "r": 0.707,
     "n": 90
   },
   "L48": {
@@ -221,7 +221,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L50": {
-    "r": 0.64,
+    "r": 0.641,
     "n": 90
   },
   "L51": {
@@ -237,7 +237,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L54": {
-    "r": 0.389,
+    "r": 0.414,
     "n": 90
   },
   "L55": {
@@ -397,7 +397,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L94": {
-    "r": 0.585,
+    "r": 0.575,
     "n": 90
   },
   "L95": {
@@ -405,11 +405,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L96": {
-    "r": 0.588,
+    "r": 0.594,
     "n": 90
   },
   "L97": {
-    "r": 0.416,
+    "r": 0.427,
     "n": 90
   },
   "L98": {
@@ -417,7 +417,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L99": {
-    "r": 0.607,
+    "r": 0.611,
     "n": 90
   },
   "L100": {
@@ -437,7 +437,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L104": {
-    "r": 0.699,
+    "r": 0.702,
     "n": 90
   }
 };
@@ -449,32 +449,32 @@ export const COMPANY_CORRELATIONS = {
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3711",
-        "r": 0.709,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2327",
-        "r": 0.705,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "6488",
+        "r": 0.708,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3711",
         "r": 0.702,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.694,
+        "r": 0.692,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3037",
-        "r": 0.677,
+        "id": "2327",
+        "r": 0.69,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3017",
+        "r": 0.679,
         "n": 90,
         "isLinked": false
       }
@@ -501,37 +501,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2301": {
-    "avgLinkCorr": 0.457,
+    "avgLinkCorr": 0.46,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2308",
-        "r": 0.774,
+        "r": 0.775,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.767,
+        "r": 0.769,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2327",
-        "r": 0.72,
+        "r": 0.721,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3324",
-        "r": 0.707,
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3231",
-        "r": 0.692,
+        "r": 0.698,
         "n": 90,
         "isLinked": false
       }
@@ -558,19 +558,19 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2303": {
-    "avgLinkCorr": 0.383,
+    "avgLinkCorr": 0.385,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.768,
+        "r": 0.769,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.739,
+        "r": 0.743,
         "n": 90,
         "isLinked": false
       },
@@ -582,13 +582,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2301",
-        "r": 0.688,
+        "r": 0.691,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.669,
+        "r": 0.673,
         "n": 90,
         "isLinked": false
       }
@@ -615,37 +615,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2308": {
-    "avgLinkCorr": 0.407,
+    "avgLinkCorr": 0.408,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.797,
+        "r": 0.798,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2301",
-        "r": 0.774,
+        "r": 0.775,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.74,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2327",
-        "r": 0.72,
+        "r": 0.743,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.718,
+        "r": 0.724,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2327",
+        "r": 0.721,
         "n": 90,
         "isLinked": false
       }
@@ -672,37 +672,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2317": {
-    "avgLinkCorr": 0.45,
+    "avgLinkCorr": 0.448,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "2382",
-        "r": 0.739,
+        "id": "3231",
+        "r": 0.748,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3231",
-        "r": 0.736,
+        "id": "2382",
+        "r": 0.746,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2330",
-        "r": 0.731,
+        "r": 0.745,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "1519",
-        "r": 0.694,
+        "r": 0.692,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.678,
+        "r": 0.683,
         "n": 90,
         "isLinked": false
       }
@@ -741,25 +741,25 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "6488",
-        "r": 0.736,
+        "r": 0.733,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2301",
-        "r": 0.72,
+        "r": 0.721,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.72,
+        "r": 0.721,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.719,
+        "r": 0.718,
         "n": 90,
         "isLinked": false
       }
@@ -792,33 +792,33 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.752,
+        "r": 0.756,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.731,
+        "r": 0.745,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.694,
+        "r": 0.701,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "5274",
-        "r": 0.677,
+        "r": 0.684,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2454",
-        "r": 0.67,
+        "id": "3017",
+        "r": 0.672,
         "n": 90,
-        "isLinked": true
+        "isLinked": false
       }
     ],
     "topDivergent": [
@@ -843,37 +843,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2345": {
-    "avgLinkCorr": 0.363,
+    "avgLinkCorr": 0.37,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3711",
-        "r": 0.709,
+        "id": "3017",
+        "r": 0.716,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3017",
-        "r": 0.707,
+        "id": "3711",
+        "r": 0.71,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.703,
+        "r": 0.707,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "2308",
-        "r": 0.694,
+        "r": 0.7,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3661",
-        "r": 0.676,
+        "r": 0.686,
         "n": 90,
         "isLinked": false
       }
@@ -900,13 +900,13 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2368": {
-    "avgLinkCorr": 0.286,
+    "avgLinkCorr": 0.292,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2383",
-        "r": 0.76,
+        "r": 0.763,
         "n": 90,
         "isLinked": false
       },
@@ -918,19 +918,19 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2308",
-        "r": 0.696,
+        "r": 0.698,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.67,
+        "r": 0.674,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2345",
-        "r": 0.664,
+        "r": 0.668,
         "n": 90,
         "isLinked": false
       }
@@ -963,31 +963,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3231",
-        "r": 0.685,
+        "r": 0.682,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2382",
-        "r": 0.625,
+        "r": 0.637,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.595,
+        "r": 0.593,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.584,
+        "r": 0.593,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "8046",
-        "r": 0.577,
+        "id": "5274",
+        "r": 0.582,
         "n": 90,
         "isLinked": false
       }
@@ -1014,37 +1014,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2379": {
-    "avgLinkCorr": 0.389,
+    "avgLinkCorr": 0.414,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3034",
-        "r": 0.658,
+        "r": 0.652,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.507,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3231",
-        "r": 0.506,
+        "r": 0.516,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2382",
-        "r": 0.494,
+        "r": 0.51,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3711",
-        "r": 0.494,
+        "id": "3231",
+        "r": 0.505,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3017",
+        "r": 0.504,
         "n": 90,
         "isLinked": false
       }
@@ -1071,7 +1071,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2382": {
-    "avgLinkCorr": 0.341,
+    "avgLinkCorr": 0.346,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
@@ -1083,25 +1083,25 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2317",
-        "r": 0.739,
+        "r": 0.746,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2376",
-        "r": 0.625,
+        "r": 0.637,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "1519",
-        "r": 0.614,
+        "r": 0.626,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2303",
-        "r": 0.593,
+        "id": "3017",
+        "r": 0.598,
         "n": 90,
         "isLinked": false
       }
@@ -1128,37 +1128,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2383": {
-    "avgLinkCorr": 0.481,
+    "avgLinkCorr": 0.483,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.764,
+        "r": 0.766,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2368",
-        "r": 0.76,
+        "r": 0.763,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.74,
+        "r": 0.743,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.727,
+        "r": 0.728,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3661",
-        "r": 0.72,
+        "r": 0.723,
         "n": 90,
         "isLinked": false
       }
@@ -1191,31 +1191,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.79,
+        "r": 0.793,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "3661",
-        "r": 0.753,
+        "r": 0.759,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2303",
-        "r": 0.739,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2327",
-        "r": 0.719,
+        "r": 0.743,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.711,
+        "r": 0.72,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "5274",
+        "r": 0.72,
         "n": 90,
         "isLinked": false
       }
@@ -1247,32 +1247,32 @@ export const COMPANY_CORRELATIONS = {
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3324",
-        "r": 0.63,
+        "id": "3017",
+        "r": 0.633,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3017",
-        "r": 0.625,
+        "id": "3324",
+        "r": 0.632,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "8046",
-        "r": 0.623,
+        "r": 0.625,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "1519",
-        "r": 0.617,
+        "r": 0.616,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.606,
+        "r": 0.609,
         "n": 90,
         "isLinked": false
       }
@@ -1305,7 +1305,13 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "2308",
-        "r": 0.718,
+        "r": 0.724,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2345",
+        "r": 0.716,
         "n": 90,
         "isLinked": false
       },
@@ -1316,20 +1322,14 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "2345",
-        "r": 0.707,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3324",
-        "r": 0.704,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "3711",
-        "r": 0.704,
+        "r": 0.713,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3661",
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       }
@@ -1362,31 +1362,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "2379",
-        "r": 0.658,
+        "r": 0.652,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.502,
+        "r": 0.506,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "5274",
-        "r": 0.486,
+        "r": 0.495,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3017",
+        "r": 0.475,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.464,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2303",
-        "r": 0.461,
+        "r": 0.466,
         "n": 90,
         "isLinked": false
       }
@@ -1419,31 +1419,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.802,
+        "r": 0.804,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "8046",
-        "r": 0.797,
+        "r": 0.799,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.764,
+        "r": 0.766,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6488",
-        "r": 0.72,
+        "r": 0.723,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.692,
+        "r": 0.696,
         "n": 90,
         "isLinked": false
       }
@@ -1470,7 +1470,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "3231": {
-    "avgLinkCorr": 0.514,
+    "avgLinkCorr": 0.513,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -1482,25 +1482,25 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2317",
-        "r": 0.736,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2301",
-        "r": 0.692,
+        "r": 0.748,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.688,
+        "r": 0.707,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2376",
-        "r": 0.685,
+        "id": "2301",
+        "r": 0.698,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3711",
+        "r": 0.688,
         "n": 90,
         "isLinked": false
       }
@@ -1527,37 +1527,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "3324": {
-    "avgLinkCorr": 0.47,
+    "avgLinkCorr": 0.465,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2301",
-        "r": 0.707,
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.704,
+        "r": 0.687,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.675,
+        "r": 0.681,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2345",
-        "r": 0.673,
+        "r": 0.667,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "5274",
-        "r": 0.67,
+        "id": "3231",
+        "r": 0.65,
         "n": 90,
         "isLinked": false
       }
@@ -1584,37 +1584,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "3443": {
-    "avgLinkCorr": 0.381,
+    "avgLinkCorr": 0.383,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3037",
-        "r": 0.655,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3711",
-        "r": 0.653,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "3661",
-        "r": 0.65,
+        "r": 0.662,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "3037",
+        "r": 0.659,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "5274",
-        "r": 0.642,
+        "r": 0.657,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2383",
-        "r": 0.626,
+        "id": "3711",
+        "r": 0.655,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2454",
+        "r": 0.633,
         "n": 90,
         "isLinked": false
       }
@@ -1647,31 +1647,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.775,
+        "r": 0.773,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.753,
+        "r": 0.759,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.72,
+        "r": 0.723,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.698,
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.693,
+        "r": 0.7,
         "n": 90,
         "isLinked": false
       }
@@ -1698,25 +1698,25 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "3711": {
-    "avgLinkCorr": 0.624,
+    "avgLinkCorr": 0.626,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.802,
+        "r": 0.804,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.797,
+        "r": 0.798,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.79,
+        "r": 0.793,
         "n": 90,
         "isLinked": true
       },
@@ -1728,7 +1728,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3661",
-        "r": 0.775,
+        "r": 0.773,
         "n": 90,
         "isLinked": false
       }
@@ -1761,31 +1761,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.766,
+        "r": 0.765,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.705,
+        "r": 0.72,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.704,
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2330",
-        "r": 0.677,
+        "r": 0.684,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3037",
-        "r": 0.676,
+        "r": 0.681,
         "n": 90,
         "isLinked": false
       }
@@ -1812,37 +1812,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "6488": {
-    "avgLinkCorr": 0.613,
+    "avgLinkCorr": 0.617,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2327",
-        "r": 0.736,
+        "r": 0.733,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3037",
-        "r": 0.72,
+        "r": 0.723,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "1519",
-        "r": 0.702,
+        "r": 0.708,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.699,
+        "r": 0.706,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "8046",
-        "r": 0.696,
+        "r": 0.697,
         "n": 90,
         "isLinked": false
       }
@@ -1875,31 +1875,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3017",
-        "r": 0.669,
+        "r": 0.675,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2345",
-        "r": 0.655,
+        "r": 0.666,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.646,
+        "r": 0.649,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3231",
-        "r": 0.637,
+        "r": 0.636,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "2308",
-        "r": 0.624,
+        "r": 0.631,
         "n": 90,
         "isLinked": false
       }
@@ -1926,37 +1926,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "8046": {
-    "avgLinkCorr": 0.384,
+    "avgLinkCorr": 0.385,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.797,
+        "r": 0.799,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.699,
+        "r": 0.702,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "2383",
-        "r": 0.696,
+        "r": 0.697,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6488",
-        "r": 0.696,
+        "r": 0.697,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.66,
+        "r": 0.659,
         "n": 90,
         "isLinked": false
       }
