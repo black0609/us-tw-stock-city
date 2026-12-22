@@ -78,8 +78,12 @@ async function hydrateMarketData() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3500);
 
+  const apiUrl = window.location.hostname.endsWith('.github.io')
+    ? './api/market.json'
+    : '/api/market';
+
   try {
-    const res = await fetch('/api/market', {
+    const res = await fetch(apiUrl, {
       cache: 'no-store',
       signal: controller.signal,
     });
