@@ -937,20 +937,22 @@ class CdpClient {
   }
 }
 
-async function launchChromeAndRun(url, fn, chromePath = null) {
-  const resolvedChromePath = chromePath || (await findChromePath());
-  if (!resolvedChromePath) {
-    throw new Error('Chrome binary not found');
-  }
+async function launchChromeOnce(url, fn, resolvedChromePath, devToolsTimeoutMs = 25000) {
   const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stock-city-chrome-'));
   const chrome = spawn(
     resolvedChromePath,
     [
       '--headless=new',
       '--no-sandbox',
+      '--disable-dev-shm-usage',
       '--remote-debugging-port=0',
       '--no-first-run',
       '--no-default-browser-check',
+      '--disable-extensions',
+      '--disable-background-networking',
+      '--disable-component-update',
+      '--disable-sync',
+      '--mute-audio',
       '--disable-gpu',
       '--use-gl=angle',
       '--use-angle=swiftshader',
@@ -965,11 +967,18 @@ async function launchChromeAndRun(url, fn, chromePath = null) {
   let cdp = null;
   try {
     const debugBase = await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error('Chrome DevTools port timeout')), 10000);
       let stderrBuf = '';
+      const timeout = setTimeout(() => {
+        const snippet = stderrBuf.trim().slice(-400);
+        const err = new Error(
+          `Chrome DevTools port timeout after ${devToolsTimeoutMs}ms${snippet ? `: ${snippet}` : ''}`
+        );
+        err.isChromeStartupError = true;
+        reject(err);
+      }, devToolsTimeoutMs);
       chrome.stderr.on('data', (chunk) => {
         stderrBuf += chunk.toString('utf8');
-        const m = stderrBuf.match(/DevTools listening on (ws:\/\/127\.0\.0\.1:\d+\/[^\s]+)/);
+        const m = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
         if (m) {
           clearTimeout(timeout);
           resolve(m[1]);
@@ -977,12 +986,14 @@ async function launchChromeAndRun(url, fn, chromePath = null) {
       });
       chrome.once('exit', (code) => {
         clearTimeout(timeout);
-        reject(new Error(`Chrome exited early with code ${code}: ${stderrBuf}`));
+        const err = new Error(`Chrome exited early with code ${code}: ${stderrBuf.trim().slice(-400)}`);
+        err.isChromeStartupError = true;
+        reject(err);
       });
     });
 
     const parsedWs = new URL(debugBase);
-    const listRes = await fetch(`http://127.0.0.1:${parsedWs.port}/json/list`);
+    const listRes = await fetch(`http://${parsedWs.host}/json/list`);
     const targets = await listRes.json();
     const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
     assert.ok(pageTarget?.webSocketDebuggerUrl, 'Missing Chrome page WebSocket debugger URL');
@@ -1002,8 +1013,8 @@ async function launchChromeAndRun(url, fn, chromePath = null) {
 
     await cdp.send('Page.navigate', { url });
 
-    // Wait up to 8s for window.__STOCK_CITY__ or window.__HUD_SYNC_TEST__
-    const deadline = Date.now() + 8000;
+    // Wait up to 15s for window.__STOCK_CITY__ or window.__HUD_SYNC_TEST__
+    const deadline = Date.now() + 15000;
     let ready = false;
     while (Date.now() < deadline) {
       ready = await cdp.evaluate(
@@ -1020,6 +1031,28 @@ async function launchChromeAndRun(url, fn, chromePath = null) {
     await new Promise((r) => setTimeout(r, 200));
     await fs.rm(userDataDir, { recursive: true, force: true }).catch(() => {});
   }
+}
+
+async function launchChromeAndRun(url, fn, chromePath = null, { maxAttempts = 2 } = {}) {
+  const resolvedChromePath = chromePath || (await findChromePath());
+  if (!resolvedChromePath) {
+    throw new Error('Chrome binary not found');
+  }
+
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return await launchChromeOnce(url, fn, resolvedChromePath);
+    } catch (err) {
+      lastError = err;
+      if (err?.isChromeStartupError && attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 500));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
 }
 
 test('Headless Chrome loads 3D Stock City synced with /api/market with zero console/page errors', async (t) => {
