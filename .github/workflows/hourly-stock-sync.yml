@@ -7,6 +7,11 @@ on:
     # - Sat 00:00-02:00 UTC (covers US Friday close & after-hours, Taipei Sat 08:00-10:00)
     - cron: '0 * * * 1-5'
     - cron: '0 0-2 * * 6'
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'AUTOMATION.md'
   workflow_dispatch:
     inputs:
       force:
@@ -17,17 +22,23 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: hourly-stock-sync
+  group: hourly-stock-sync-pages
   cancel-in-progress: false
 
 jobs:
-  update-prices:
+  sync-and-build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.build.outputs.should_deploy }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,11 +46,13 @@ jobs:
           node-version: '22'
 
       - name: Fetch live US & TW stock prices
+        if: github.event_name != 'push'
         env:
           FORCE_WRITE: ${{ inputs.force == true && '--force' || '' }}
         run: node scripts/update-prices.mjs $FORCE_WRITE
 
       - name: Refresh 90D correlation matrix (daily or when forced)
+        if: github.event_name != 'push'
         env:
           FORCE_CORR: ${{ inputs.force == true && '1' || '0' }}
         run: |
@@ -59,6 +72,7 @@ jobs:
           }
 
       - name: Refresh quarterly financing debt ratios (weekly or when forced)
+        if: github.event_name != 'push'
         env:
           FORCE_LEV: ${{ inputs.force == true && '1' || '0' }}
         run: |
@@ -78,23 +92,72 @@ jobs:
           }
 
       - name: Verify js/data.js, js/correlations.js, and js/leverage.js syntax
+        if: github.event_name != 'push'
         run: |
           node --check js/data.js
           node --check js/correlations.js
           node --check js/leverage.js
 
       - name: Run test suite
+        if: github.event_name != 'push'
         run: npm test
 
       - name: Commit and push updated prices, correlations, and leverage ratios
+        id: commit
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet js/data.js js/correlations.js js/leverage.js; then
             git add js/data.js js/correlations.js js/leverage.js
-            git commit -m "chore(data): hourly live US/TW stock price, correlation & leverage sync"
+            git commit -m "chore(data): hourly live US/TW stock price, correlation & leverage sync [skip ci]"
             git pull --rebase --autostash origin main
             git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No price, FX, correlation, or leverage changes detected; skipping commit and deploy."
+            echo "No price, FX, correlation, or leverage changes detected; skipping commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Syntax check JavaScript modules
+        if: github.event_name == 'push'
+        run: |
+          for f in js/*.js scripts/*.mjs scripts/lib/*.mjs netlify/edge-functions/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Build GitHub Pages bundle
+        id: build
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+            npm run build:pages
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes to deploy to GitHub Pages."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Pages
+        if: steps.build.outputs.should_deploy == 'true'
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        if: steps.build.outputs.should_deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: sync-and-build
+    if: needs.sync-and-build.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
