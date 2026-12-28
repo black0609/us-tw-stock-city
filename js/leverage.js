@@ -4,8 +4,8 @@
  */
 
 export const LEVERAGE_META = {
-  "updatedAt": "2026-12-21T04:24:42.746Z",
-  "updatedAtTaipei": "2026-12-21 12:24:42 (Asia/Taipei)",
+  "updatedAt": "2026-12-28T05:06:40.124Z",
+  "updatedAtTaipei": "2026-12-28 13:06:40 (Asia/Taipei)",
   "timezone": "Asia/Taipei",
   "source": "yahoo_fundamentals_timeseries",
   "summary": {

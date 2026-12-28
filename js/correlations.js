@@ -4,8 +4,8 @@
  */
 
 export const CORRELATION_META = {
-  "updatedAt": "2026-12-25T19:35:57.496Z",
-  "updatedAtTaipei": "2026-12-26 03:35:57 (Asia/Taipei)",
+  "updatedAt": "2026-12-28T05:06:39.289Z",
+  "updatedAtTaipei": "2026-12-28 13:06:39 (Asia/Taipei)",
   "timezone": "Asia/Taipei",
   "windowDays": 90,
   "minOverlap": 20,
@@ -25,15 +25,15 @@ export const CORRELATION_META = {
 
 export const LINK_CORRELATIONS = {
   "L01": {
-    "r": 0.571,
+    "r": 0.57,
     "n": 90
   },
   "L02": {
-    "r": 0.088,
+    "r": 0.092,
     "n": 90
   },
   "L03": {
-    "r": 0.534,
+    "r": 0.532,
     "n": 90
   },
   "L04": {
@@ -41,47 +41,47 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L05": {
-    "r": 0.499,
+    "r": 0.5,
     "n": 90
   },
   "L06": {
-    "r": 0.547,
+    "r": 0.545,
     "n": 90
   },
   "L07": {
-    "r": 0.082,
+    "r": 0.07,
     "n": 90
   },
   "L08": {
-    "r": 0.518,
+    "r": 0.529,
     "n": 90
   },
   "L09": {
-    "r": 0.247,
+    "r": 0.233,
     "n": 90
   },
   "L10": {
-    "r": 0.176,
+    "r": 0.175,
     "n": 90
   },
   "L11": {
-    "r": 0.382,
+    "r": 0.38,
     "n": 90
   },
   "L12": {
-    "r": 0.306,
+    "r": 0.317,
     "n": 90
   },
   "L13": {
-    "r": 0.098,
+    "r": 0.105,
     "n": 90
   },
   "L14": {
-    "r": 0.127,
+    "r": 0.136,
     "n": 90
   },
   "L15": {
-    "r": 0.326,
+    "r": 0.348,
     "n": 90
   },
   "L16": {
@@ -105,11 +105,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L21": {
-    "r": 0.681,
+    "r": 0.684,
     "n": 90
   },
   "L22": {
-    "r": 0.678,
+    "r": 0.688,
     "n": 90
   },
   "L23": {
@@ -117,7 +117,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L24": {
-    "r": 0.804,
+    "r": 0.808,
     "n": 90
   },
   "L25": {
@@ -129,27 +129,27 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L27": {
-    "r": 0.213,
+    "r": 0.201,
     "n": 90
   },
   "L28": {
-    "r": 0.228,
+    "r": 0.239,
     "n": 90
   },
   "L29": {
-    "r": 0.088,
+    "r": 0.092,
     "n": 90
   },
   "L30": {
-    "r": 0.414,
+    "r": 0.41,
     "n": 90
   },
   "L31": {
-    "r": 0.534,
+    "r": 0.532,
     "n": 90
   },
   "L32": {
-    "r": 0.233,
+    "r": 0.236,
     "n": 90
   },
   "L33": {
@@ -157,11 +157,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L34": {
-    "r": 0.127,
+    "r": 0.136,
     "n": 90
   },
   "L35": {
-    "r": 0.544,
+    "r": 0.542,
     "n": 90
   },
   "L36": {
@@ -169,7 +169,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L37": {
-    "r": 0.557,
+    "r": 0.556,
     "n": 90
   },
   "L38": {
@@ -177,7 +177,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L39": {
-    "r": 0.577,
+    "r": 0.576,
     "n": 90
   },
   "L40": {
@@ -185,7 +185,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L41": {
-    "r": 0.678,
+    "r": 0.676,
     "n": 90
   },
   "L42": {
@@ -193,15 +193,15 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L43": {
-    "r": 0.379,
+    "r": 0.38,
     "n": 90
   },
   "L44": {
-    "r": 0.227,
+    "r": 0.219,
     "n": 90
   },
   "L45": {
-    "r": 0.278,
+    "r": 0.23,
     "n": 90
   },
   "L46": {
@@ -209,11 +209,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L47": {
-    "r": 0.752,
+    "r": 0.747,
     "n": 90
   },
   "L48": {
-    "r": 0.271,
+    "r": 0.27,
     "n": 90
   },
   "L49": {
@@ -221,11 +221,11 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L50": {
-    "r": 0.628,
+    "r": 0.621,
     "n": 90
   },
   "L51": {
-    "r": 0.169,
+    "r": 0.172,
     "n": 90
   },
   "L52": {
@@ -237,7 +237,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L54": {
-    "r": 0.289,
+    "r": 0.301,
     "n": 90
   },
   "L55": {
@@ -245,7 +245,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L56": {
-    "r": 0.297,
+    "r": 0.285,
     "n": 90
   },
   "L57": {
@@ -253,7 +253,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L58": {
-    "r": 0.169,
+    "r": 0.172,
     "n": 90
   },
   "L59": {
@@ -269,7 +269,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L62": {
-    "r": 0.348,
+    "r": 0.349,
     "n": 90
   },
   "L63": {
@@ -357,7 +357,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L84": {
-    "r": 0.444,
+    "r": 0.449,
     "n": 90
   },
   "L85": {
@@ -385,15 +385,15 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L91": {
-    "r": 0.29,
+    "r": 0.289,
     "n": 90
   },
   "L92": {
-    "r": 0.4,
+    "r": 0.402,
     "n": 90
   },
   "L93": {
-    "r": 0.387,
+    "r": 0.389,
     "n": 90
   },
   "L94": {
@@ -401,35 +401,35 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L95": {
-    "r": 0.349,
+    "r": 0.345,
     "n": 90
   },
   "L96": {
-    "r": 0.582,
+    "r": 0.576,
     "n": 90
   },
   "L97": {
-    "r": 0.428,
+    "r": 0.431,
     "n": 90
   },
   "L98": {
-    "r": 0.142,
+    "r": 0.139,
     "n": 90
   },
   "L99": {
-    "r": 0.619,
+    "r": 0.617,
     "n": 90
   },
   "L100": {
-    "r": 0.086,
+    "r": 0.094,
     "n": 90
   },
   "L101": {
-    "r": 0.295,
+    "r": 0.289,
     "n": 90
   },
   "L102": {
-    "r": 0.325,
+    "r": 0.327,
     "n": 90
   },
   "L103": {
@@ -437,7 +437,7 @@ export const LINK_CORRELATIONS = {
     "n": 90
   },
   "L104": {
-    "r": 0.757,
+    "r": 0.756,
     "n": 90
   }
 };
@@ -450,13 +450,13 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "6488",
-        "r": 0.72,
+        "r": 0.718,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.713,
+        "r": 0.716,
         "n": 90,
         "isLinked": false
       },
@@ -468,13 +468,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2327",
-        "r": 0.699,
+        "r": 0.701,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.699,
+        "r": 0.7,
         "n": 90,
         "isLinked": false
       }
@@ -501,19 +501,19 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2301": {
-    "avgLinkCorr": 0.465,
+    "avgLinkCorr": 0.46,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2308",
-        "r": 0.773,
+        "r": 0.774,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.772,
+        "r": 0.77,
         "n": 90,
         "isLinked": false
       },
@@ -530,8 +530,8 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "6488",
-        "r": 0.737,
+        "id": "3037",
+        "r": 0.742,
         "n": 90,
         "isLinked": false
       }
@@ -539,26 +539,26 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": 0.005,
+        "r": 0.007,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.048,
+        "r": 0.058,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AMZN",
-        "r": 0.074,
+        "r": 0.085,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2303": {
-    "avgLinkCorr": 0.396,
+    "avgLinkCorr": 0.397,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
@@ -570,13 +570,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2454",
-        "r": 0.761,
+        "r": 0.765,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2327",
-        "r": 0.736,
+        "r": 0.737,
         "n": 90,
         "isLinked": false
       },
@@ -588,7 +588,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2308",
-        "r": 0.679,
+        "r": 0.678,
         "n": 90,
         "isLinked": false
       }
@@ -596,32 +596,32 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.081,
+        "r": -0.079,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": -0.047,
+        "r": -0.048,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "MSFT",
-        "r": 0.051,
+        "r": 0.055,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2308": {
-    "avgLinkCorr": 0.424,
+    "avgLinkCorr": 0.425,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.804,
+        "r": 0.801,
         "n": 90,
         "isLinked": false
       },
@@ -633,19 +633,19 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2301",
-        "r": 0.773,
+        "r": 0.774,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6488",
-        "r": 0.755,
+        "r": 0.756,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.754,
+        "r": 0.755,
         "n": 90,
         "isLinked": false
       }
@@ -653,19 +653,19 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.007,
+        "r": 0.005,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": 0.018,
+        "r": 0.019,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.096,
+        "r": 0.107,
         "n": 90,
         "isLinked": false
       }
@@ -678,7 +678,7 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "2330",
-        "r": 0.771,
+        "r": 0.772,
         "n": 90,
         "isLinked": false
       },
@@ -690,19 +690,19 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2382",
-        "r": 0.755,
+        "r": 0.763,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "1519",
-        "r": 0.713,
+        "r": 0.716,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2327",
-        "r": 0.707,
+        "r": 0.704,
         "n": 90,
         "isLinked": false
       }
@@ -710,56 +710,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRM",
-        "r": 0.046,
+        "r": 0.036,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": 0.06,
+        "r": 0.059,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRWD",
-        "r": 0.066,
+        "r": 0.065,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2327": {
-    "avgLinkCorr": 0.326,
+    "avgLinkCorr": 0.348,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.805,
+        "r": 0.803,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6488",
-        "r": 0.782,
+        "r": 0.784,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2303",
-        "r": 0.736,
+        "r": 0.737,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.736,
+        "r": 0.737,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.736,
+        "r": 0.735,
         "n": 90,
         "isLinked": false
       }
@@ -767,7 +767,7 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.103,
+        "r": -0.087,
         "n": 90,
         "isLinked": false
       },
@@ -779,7 +779,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "AMZN",
-        "r": 0.07,
+        "r": 0.094,
         "n": 90,
         "isLinked": false
       }
@@ -792,13 +792,13 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.78,
+        "r": 0.779,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.771,
+        "r": 0.772,
         "n": 90,
         "isLinked": false
       },
@@ -816,7 +816,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2301",
-        "r": 0.683,
+        "r": 0.684,
         "n": 90,
         "isLinked": false
       }
@@ -824,13 +824,13 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRWD",
-        "r": 0.033,
+        "r": 0.034,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.035,
+        "r": 0.039,
         "n": 90,
         "isLinked": false
       },
@@ -843,31 +843,31 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "2345": {
-    "avgLinkCorr": 0.342,
+    "avgLinkCorr": 0.348,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2308",
-        "r": 0.752,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2383",
-        "r": 0.752,
-        "n": 90,
-        "isLinked": true
-      },
-      {
-        "id": "3711",
         "r": 0.751,
         "n": 90,
         "isLinked": false
       },
       {
+        "id": "2383",
+        "r": 0.747,
+        "n": 90,
+        "isLinked": true
+      },
+      {
+        "id": "3711",
+        "r": 0.744,
+        "n": 90,
+        "isLinked": false
+      },
+      {
         "id": "3017",
-        "r": 0.741,
+        "r": 0.743,
         "n": 90,
         "isLinked": false
       },
@@ -881,19 +881,19 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.084,
+        "r": -0.08,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.04,
+        "r": 0.049,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.063,
+        "r": 0.072,
         "n": 90,
         "isLinked": false
       }
@@ -906,31 +906,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "2383",
-        "r": 0.786,
+        "r": 0.789,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.748,
+        "r": 0.746,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.748,
+        "r": 0.742,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.726,
+        "r": 0.727,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2301",
-        "r": 0.715,
+        "r": 0.713,
         "n": 90,
         "isLinked": false
       }
@@ -938,56 +938,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.001,
+        "r": -0.003,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.011,
+        "r": 0.01,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "PANW",
-        "r": 0.013,
+        "r": 0.012,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2376": {
-    "avgLinkCorr": 0.297,
+    "avgLinkCorr": 0.285,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3231",
-        "r": 0.656,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "2301",
-        "r": 0.638,
+        "r": 0.658,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2317",
-        "r": 0.62,
+        "id": "3231",
+        "r": 0.645,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2382",
-        "r": 0.611,
+        "r": 0.632,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3017",
-        "r": 0.588,
+        "id": "2317",
+        "r": 0.614,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2308",
+        "r": 0.61,
         "n": 90,
         "isLinked": false
       }
@@ -995,56 +995,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRWD",
-        "r": -0.009,
+        "r": -0.005,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": 0.041,
+        "r": 0.047,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.044,
+        "r": 0.067,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2379": {
-    "avgLinkCorr": 0.289,
+    "avgLinkCorr": 0.301,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3034",
-        "r": 0.573,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2382",
-        "r": 0.49,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2317",
-        "r": 0.477,
+        "r": 0.54,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2376",
-        "r": 0.475,
+        "r": 0.511,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2317",
+        "r": 0.44,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2382",
+        "r": 0.427,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3231",
-        "r": 0.439,
+        "r": 0.411,
         "n": 90,
         "isLinked": false
       }
@@ -1052,56 +1052,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRM",
-        "r": -0.056,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "NOW",
-        "r": -0.034,
+        "r": -0.037,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "SNPS",
-        "r": -0.024,
+        "r": -0.016,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "NOW",
+        "r": -0.01,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2382": {
-    "avgLinkCorr": 0.367,
+    "avgLinkCorr": 0.36,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3231",
-        "r": 0.767,
+        "r": 0.779,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2317",
-        "r": 0.755,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "1519",
-        "r": 0.626,
+        "r": 0.763,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2376",
-        "r": 0.611,
+        "r": 0.632,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "1519",
+        "r": 0.62,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6669",
-        "r": 0.611,
+        "r": 0.617,
         "n": 90,
         "isLinked": false
       }
@@ -1109,38 +1109,38 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRWD",
-        "r": -0.043,
+        "r": -0.045,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.025,
+        "r": 0.015,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.072,
+        "r": 0.062,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2383": {
-    "avgLinkCorr": 0.489,
+    "avgLinkCorr": 0.487,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.795,
+        "r": 0.798,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2368",
-        "r": 0.786,
+        "r": 0.789,
         "n": 90,
         "isLinked": false
       },
@@ -1152,13 +1152,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3711",
-        "r": 0.767,
+        "r": 0.769,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2345",
-        "r": 0.752,
+        "r": 0.747,
         "n": 90,
         "isLinked": true
       }
@@ -1166,56 +1166,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.043,
+        "r": -0.046,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": -0.001,
+        "r": -0.002,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.043,
+        "r": 0.04,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "2454": {
-    "avgLinkCorr": 0.518,
+    "avgLinkCorr": 0.52,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.804,
+        "r": 0.808,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "2303",
-        "r": 0.761,
+        "r": 0.765,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3661",
-        "r": 0.758,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2327",
-        "r": 0.736,
+        "r": 0.752,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.734,
+        "r": 0.737,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2327",
+        "r": 0.735,
         "n": 90,
         "isLinked": false
       }
@@ -1223,56 +1223,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.096,
+        "r": -0.09,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": -0.046,
+        "r": -0.048,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": -0.022,
+        "r": -0.016,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "3008": {
-    "avgLinkCorr": 0.127,
+    "avgLinkCorr": 0.136,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "8046",
-        "r": 0.664,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3324",
-        "r": 0.644,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2383",
-        "r": 0.636,
+        "r": 0.672,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.632,
+        "r": 0.656,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3037",
-        "r": 0.615,
+        "id": "3324",
+        "r": 0.656,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2301",
+        "r": 0.631,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2383",
+        "r": 0.63,
         "n": 90,
         "isLinked": false
       }
@@ -1280,26 +1280,26 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": 0.014,
+        "r": 0.017,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.055,
+        "r": 0.063,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRWD",
-        "r": 0.07,
+        "r": 0.072,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "3017": {
-    "avgLinkCorr": 0.253,
+    "avgLinkCorr": 0.225,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -1310,19 +1310,13 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "3711",
+        "id": "2308",
         "r": 0.755,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2308",
-        "r": 0.754,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2368",
+        "id": "3711",
         "r": 0.748,
         "n": 90,
         "isLinked": false
@@ -1332,24 +1326,30 @@ export const COMPANY_CORRELATIONS = {
         "r": 0.744,
         "n": 90,
         "isLinked": false
+      },
+      {
+        "id": "2345",
+        "r": 0.743,
+        "n": 90,
+        "isLinked": false
       }
     ],
     "topDivergent": [
       {
         "id": "PANW",
-        "r": -0.026,
+        "r": -0.028,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": -0.018,
+        "r": -0.015,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": -0.01,
+        "r": 0.007,
         "n": 90,
         "isLinked": false
       }
@@ -1362,31 +1362,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "2379",
-        "r": 0.573,
+        "r": 0.54,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.517,
+        "r": 0.518,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.489,
+        "r": 0.49,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "5274",
-        "r": 0.488,
+        "r": 0.487,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3017",
-        "r": 0.484,
+        "id": "2382",
+        "r": 0.481,
         "n": 90,
         "isLinked": false
       }
@@ -1394,13 +1394,13 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "PANW",
-        "r": -0.142,
+        "r": -0.143,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRWD",
-        "r": -0.116,
+        "r": -0.117,
         "n": 90,
         "isLinked": false
       },
@@ -1413,37 +1413,37 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "3037": {
-    "avgLinkCorr": 0.307,
+    "avgLinkCorr": 0.306,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "8046",
-        "r": 0.828,
+        "r": 0.843,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.819,
+        "r": 0.835,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.795,
+        "r": 0.798,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6488",
-        "r": 0.752,
+        "r": 0.758,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2301",
-        "r": 0.724,
+        "r": 0.742,
         "n": 90,
         "isLinked": false
       }
@@ -1463,17 +1463,23 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "NOW",
-        "r": 0.023,
+        "r": 0.022,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "3231": {
-    "avgLinkCorr": 0.546,
+    "avgLinkCorr": 0.549,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
+      {
+        "id": "2382",
+        "r": 0.779,
+        "n": 90,
+        "isLinked": false
+      },
       {
         "id": "2317",
         "r": 0.771,
@@ -1481,34 +1487,28 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "2382",
-        "r": 0.767,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "3017",
-        "r": 0.704,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3324",
-        "r": 0.678,
+        "r": 0.699,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "6669",
-        "r": 0.678,
+        "r": 0.688,
         "n": 90,
         "isLinked": true
+      },
+      {
+        "id": "3324",
+        "r": 0.681,
+        "n": 90,
+        "isLinked": false
       }
     ],
     "topDivergent": [
       {
         "id": "NEE",
-        "r": 0.011,
+        "r": 0.009,
         "n": 90,
         "isLinked": false
       },
@@ -1520,14 +1520,14 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "CRM",
-        "r": 0.059,
+        "r": 0.061,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "3324": {
-    "avgLinkCorr": 0.494,
+    "avgLinkCorr": 0.495,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -1539,25 +1539,25 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3017",
-        "r": 0.735,
+        "r": 0.733,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.722,
+        "r": 0.721,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2345",
-        "r": 0.717,
+        "r": 0.715,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.69,
+        "r": 0.692,
         "n": 90,
         "isLinked": false
       }
@@ -1571,50 +1571,50 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "AAPL",
-        "r": 0.079,
+        "r": 0.077,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": 0.136,
+        "r": 0.134,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "3443": {
-    "avgLinkCorr": 0.383,
+    "avgLinkCorr": 0.387,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3037",
-        "r": 0.69,
-        "n": 90,
-        "isLinked": false
-      },
-      {
         "id": "3711",
-        "r": 0.689,
+        "r": 0.695,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2383",
-        "r": 0.667,
+        "id": "3037",
+        "r": 0.682,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3661",
-        "r": 0.657,
+        "r": 0.678,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2383",
+        "r": 0.664,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "5274",
-        "r": 0.646,
+        "r": 0.656,
         "n": 90,
         "isLinked": false
       }
@@ -1622,19 +1622,19 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.059,
+        "r": -0.065,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": -0.026,
+        "r": -0.025,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "PANW",
-        "r": 0.047,
+        "r": 0.044,
         "n": 90,
         "isLinked": false
       }
@@ -1647,31 +1647,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.762,
+        "r": 0.761,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.758,
+        "r": 0.752,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.708,
+        "r": 0.714,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.698,
+        "r": 0.688,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "3017",
-        "r": 0.69,
+        "id": "3443",
+        "r": 0.678,
         "n": 90,
         "isLinked": false
       }
@@ -1679,19 +1679,19 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.115,
+        "r": -0.12,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": -0.047,
+        "r": -0.051,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": -0.012,
+        "r": -0.018,
         "n": 90,
         "isLinked": false
       }
@@ -1704,31 +1704,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.819,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2327",
-        "r": 0.805,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2308",
-        "r": 0.804,
+        "r": 0.835,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2454",
-        "r": 0.804,
+        "r": 0.808,
         "n": 90,
         "isLinked": true
       },
       {
+        "id": "2327",
+        "r": 0.803,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2308",
+        "r": 0.801,
+        "n": 90,
+        "isLinked": false
+      },
+      {
         "id": "2330",
-        "r": 0.78,
+        "r": 0.779,
         "n": 90,
         "isLinked": false
       }
@@ -1736,56 +1736,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.074,
+        "r": -0.075,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": -0.06,
+        "r": -0.062,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "CRM",
-        "r": -0.042,
+        "r": -0.044,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "5274": {
-    "avgLinkCorr": 0.345,
+    "avgLinkCorr": 0.346,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "3711",
-        "r": 0.755,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2454",
-        "r": 0.695,
+        "r": 0.756,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.689,
+        "r": 0.696,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2454",
+        "r": 0.693,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3037",
-        "r": 0.656,
+        "r": 0.683,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3443",
-        "r": 0.646,
+        "r": 0.656,
         "n": 90,
         "isLinked": false
       }
@@ -1793,56 +1793,56 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.103,
+        "r": -0.102,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": -0.051,
+        "r": -0.048,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "MSFT",
-        "r": 0.01,
+        "r": 0.013,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "6488": {
-    "avgLinkCorr": 0.653,
+    "avgLinkCorr": 0.652,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
         "id": "2327",
-        "r": 0.782,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2308",
-        "r": 0.755,
+        "r": 0.784,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3037",
-        "r": 0.752,
+        "r": 0.758,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2308",
+        "r": 0.756,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.745,
+        "r": 0.741,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "8046",
-        "r": 0.741,
+        "r": 0.739,
         "n": 90,
         "isLinked": false
       }
@@ -1850,76 +1850,76 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "AAPL",
-        "r": -0.023,
+        "r": -0.004,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": 0.028,
+        "r": 0.03,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AMZN",
-        "r": 0.05,
+        "r": 0.071,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "6669": {
-    "avgLinkCorr": 0.427,
+    "avgLinkCorr": 0.432,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
       {
-        "id": "3017",
-        "r": 0.701,
+        "id": "3231",
+        "r": 0.688,
         "n": 90,
-        "isLinked": false
+        "isLinked": true
       },
       {
-        "id": "2308",
-        "r": 0.691,
+        "id": "3017",
+        "r": 0.683,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2301",
-        "r": 0.69,
+        "r": 0.681,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2345",
-        "r": 0.68,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "3231",
+        "id": "2308",
         "r": 0.678,
         "n": 90,
-        "isLinked": true
+        "isLinked": false
+      },
+      {
+        "id": "2317",
+        "r": 0.665,
+        "n": 90,
+        "isLinked": false
       }
     ],
     "topDivergent": [
       {
         "id": "NEE",
-        "r": -0.032,
+        "r": -0.038,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.007,
+        "r": -0.001,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AMZN",
-        "r": 0.056,
+        "r": 0.055,
         "n": 90,
         "isLinked": false
       }
@@ -1932,31 +1932,31 @@ export const COMPANY_CORRELATIONS = {
     "topPositive": [
       {
         "id": "3037",
-        "r": 0.828,
+        "r": 0.843,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3711",
-        "r": 0.757,
+        "r": 0.756,
         "n": 90,
         "isLinked": true
       },
       {
         "id": "6488",
-        "r": 0.741,
+        "r": 0.739,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2383",
-        "r": 0.711,
+        "r": 0.712,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2308",
-        "r": 0.71,
+        "r": 0.709,
         "n": 90,
         "isLinked": false
       }
@@ -1964,19 +1964,19 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "CRM",
-        "r": 0.015,
+        "r": 0.01,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "NEE",
-        "r": 0.025,
+        "r": 0.024,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "AAPL",
-        "r": 0.053,
+        "r": 0.047,
         "n": 90,
         "isLinked": false
       }
@@ -2027,7 +2027,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.063,
+        "r": 0.061,
         "n": 90,
         "isLinked": false
       },
@@ -2040,7 +2040,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "AAPL": {
-    "avgLinkCorr": 0.074,
+    "avgLinkCorr": 0.076,
     "linkCount": 6,
     "sampleDays": 90,
     "topPositive": [
@@ -2077,27 +2077,27 @@ export const COMPANY_CORRELATIONS = {
     ],
     "topDivergent": [
       {
-        "id": "2327",
-        "r": -0.103,
+        "id": "2454",
+        "r": -0.09,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "2454",
-        "r": -0.096,
+        "id": "2327",
+        "r": -0.087,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2303",
-        "r": -0.081,
+        "r": -0.079,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "MSFT": {
-    "avgLinkCorr": 0.288,
+    "avgLinkCorr": 0.287,
     "linkCount": 9,
     "sampleDays": 90,
     "topPositive": [
@@ -2140,14 +2140,14 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "2454",
-        "r": 0.002,
+        "id": "5274",
+        "r": 0.013,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "5274",
-        "r": 0.01,
+        "id": "2454",
+        "r": 0.015,
         "n": 90,
         "isLinked": false
       }
@@ -2374,15 +2374,15 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "3034",
-        "r": 0.184,
+        "id": "2379",
+        "r": 0.181,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "AMAT": {
-    "avgLinkCorr": 0.547,
+    "avgLinkCorr": 0.545,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
@@ -2439,7 +2439,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "TSLA": {
-    "avgLinkCorr": 0.288,
+    "avgLinkCorr": 0.3,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
@@ -2483,20 +2483,20 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.004,
+        "r": 0.005,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2379",
-        "r": 0.09,
+        "r": 0.08,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "META": {
-    "avgLinkCorr": 0.22,
+    "avgLinkCorr": 0.222,
     "linkCount": 6,
     "sampleDays": 90,
     "topPositive": [
@@ -2540,20 +2540,20 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.054,
+        "r": 0.057,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2368",
-        "r": 0.061,
+        "r": 0.064,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "AMZN": {
-    "avgLinkCorr": 0.199,
+    "avgLinkCorr": 0.2,
     "linkCount": 8,
     "sampleDays": 90,
     "topPositive": [
@@ -2591,26 +2591,26 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "3034",
-        "r": -0.063,
-        "n": 90,
-        "isLinked": false
-      },
-      {
-        "id": "2454",
-        "r": 0.041,
+        "r": -0.062,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2368",
-        "r": 0.043,
+        "r": 0.044,
+        "n": 90,
+        "isLinked": false
+      },
+      {
+        "id": "2454",
+        "r": 0.053,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "GOOGL": {
-    "avgLinkCorr": 0.288,
+    "avgLinkCorr": 0.285,
     "linkCount": 4,
     "sampleDays": 90,
     "topPositive": [
@@ -2654,20 +2654,20 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.075,
+        "r": 0.073,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "3017",
-        "r": 0.09,
+        "r": 0.096,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "ASML": {
-    "avgLinkCorr": 0.634,
+    "avgLinkCorr": 0.633,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -2781,7 +2781,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "KLAC": {
-    "avgLinkCorr": 0.577,
+    "avgLinkCorr": 0.576,
     "linkCount": 1,
     "sampleDays": 90,
     "topPositive": [
@@ -2888,14 +2888,14 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.104,
+        "r": 0.103,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "ARM": {
-    "avgLinkCorr": 0.531,
+    "avgLinkCorr": 0.532,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -3009,7 +3009,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "ORCL": {
-    "avgLinkCorr": 0.541,
+    "avgLinkCorr": 0.539,
     "linkCount": 5,
     "sampleDays": 90,
     "topPositive": [
@@ -3059,14 +3059,14 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.025,
+        "r": 0.021,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "SMCI": {
-    "avgLinkCorr": 0.454,
+    "avgLinkCorr": 0.43,
     "linkCount": 2,
     "sampleDays": 90,
     "topPositive": [
@@ -3116,7 +3116,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.063,
+        "r": 0.06,
         "n": 90,
         "isLinked": false
       }
@@ -3167,13 +3167,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": 0.037,
+        "r": 0.038,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2368",
-        "r": 0.153,
+        "r": 0.155,
         "n": 90,
         "isLinked": false
       }
@@ -3280,14 +3280,14 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "2379",
-        "r": -0.034,
+        "id": "ASML",
+        "r": -0.017,
         "n": 90,
         "isLinked": false
       },
       {
-        "id": "ASML",
-        "r": -0.017,
+        "id": "2379",
+        "r": -0.01,
         "n": 90,
         "isLinked": false
       }
@@ -3332,7 +3332,7 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "3034",
-        "r": -0.142,
+        "r": -0.143,
         "n": 90,
         "isLinked": false
       },
@@ -3344,7 +3344,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3017",
-        "r": -0.026,
+        "r": -0.028,
         "n": 90,
         "isLinked": false
       }
@@ -3389,7 +3389,7 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "3034",
-        "r": -0.116,
+        "r": -0.117,
         "n": 90,
         "isLinked": false
       },
@@ -3401,7 +3401,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2382",
-        "r": -0.043,
+        "r": -0.045,
         "n": 90,
         "isLinked": false
       }
@@ -3446,7 +3446,7 @@ export const COMPANY_CORRELATIONS = {
     "topDivergent": [
       {
         "id": "3034",
-        "r": -0.053,
+        "r": -0.054,
         "n": 90,
         "isLinked": false
       },
@@ -3458,7 +3458,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2368",
-        "r": 0.077,
+        "r": 0.075,
         "n": 90,
         "isLinked": false
       }
@@ -3515,7 +3515,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": -0.008,
+        "r": -0.012,
         "n": 90,
         "isLinked": false
       }
@@ -3579,7 +3579,7 @@ export const COMPANY_CORRELATIONS = {
     ]
   },
   "DELL": {
-    "avgLinkCorr": 0.465,
+    "avgLinkCorr": 0.466,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
@@ -3628,8 +3628,8 @@ export const COMPANY_CORRELATIONS = {
         "isLinked": false
       },
       {
-        "id": "2379",
-        "r": 0.091,
+        "id": "3034",
+        "r": 0.088,
         "n": 90,
         "isLinked": false
       }
@@ -3680,20 +3680,20 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": -0.048,
+        "r": -0.049,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2379",
-        "r": -0.024,
+        "r": -0.016,
         "n": 90,
         "isLinked": false
       }
     ]
   },
   "CDNS": {
-    "avgLinkCorr": 0.519,
+    "avgLinkCorr": 0.52,
     "linkCount": 3,
     "sampleDays": 90,
     "topPositive": [
@@ -3737,13 +3737,13 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": -0.006,
+        "r": -0.005,
         "n": 90,
         "isLinked": false
       },
       {
         "id": "2379",
-        "r": 0.064,
+        "r": 0.065,
         "n": 90,
         "isLinked": false
       }
@@ -3851,7 +3851,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "3034",
-        "r": -0.018,
+        "r": -0.017,
         "n": 90,
         "isLinked": false
       },
@@ -4053,7 +4053,7 @@ export const COMPANY_CORRELATIONS = {
       },
       {
         "id": "2382",
-        "r": 0.126,
+        "r": 0.118,
         "n": 90,
         "isLinked": false
       },
